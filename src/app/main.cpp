@@ -500,6 +500,15 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         request.source = source;
         request.filename = volt::util::Widen(name);
         request.targetDir = ResolveTargetDir(boot, dir);
+        /* 手动指定引擎时把分段/连接数压到它的上限，避免 32 段配 hydra 这种必然失败 */
+        volt::Capability cap;
+        if (!autoPick && dispatcher.CapabilityOf(preferred, cap) && cap.maxSplits > 0 &&
+            splits > cap.maxSplits) {
+            PhaseLog(("splits-clamped " + std::to_string(splits) + "->" +
+                      std::to_string(cap.maxSplits))
+                         .c_str());
+            splits = cap.maxSplits;
+        }
         request.splits = splits;
         request.connections = splits;
         request.preferred = preferred;
@@ -546,7 +555,16 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
             const DWORD smokeLen = ::GetEnvironmentVariableW(L"INTSDL_SMOKE_URL", smoke, 2047);
             if (smokeLen > 0 && !smokeStarted) {
                 smokeStarted = true;
-                submitTask("smoke-1", volt::util::Narrow(smoke), "smoke-sample.bin", "aria2", "", 8);
+                wchar_t engine[64]{};
+                const DWORD engineLen =
+                    ::GetEnvironmentVariableW(L"INTSDL_SMOKE_ENGINE", engine, 63);
+                wchar_t splits[32]{};
+                const DWORD splitsLen =
+                    ::GetEnvironmentVariableW(L"INTSDL_SMOKE_SPLITS", splits, 31);
+                std::string engineName = engineLen > 0 ? volt::util::Narrow(engine) : "aria2";
+                int splitCount = splitsLen > 0 ? std::stoi(std::wstring(splits)) : 8;
+                submitTask("smoke-1", volt::util::Narrow(smoke), "smoke-sample.bin", engineName,
+                           "", splitCount);
             }
             return;
         }

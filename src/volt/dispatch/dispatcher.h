@@ -26,8 +26,9 @@ public:
     void Register(EnginePtr engine);
     bool Unregister(EngineId id);
 
-    EnginePtr Pick(const Request& request) const;
+    EnginePtr Pick(const Request& request, std::string* why = nullptr) const;
     std::vector<EngineId> Available() const;
+    bool CapabilityOf(EngineId id, Capability& out) const;
 
     DispatchResult Submit(const Request& request);
 

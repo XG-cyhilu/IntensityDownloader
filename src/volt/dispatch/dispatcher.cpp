@@ -31,12 +31,34 @@ bool SelectKind(const Request& request, const Capability& cap) {
     return false;
 }
 
-bool Satisfies(const Request& request, const Capability& cap) {
-    if (!SelectKind(request, cap)) return false;
-    if (request.splits > 0 && cap.maxSplits > 0 && request.splits > cap.maxSplits) return false;
-    if (request.connections > 0 && cap.maxConnections > 0 && request.connections > cap.maxConnections) return false;
-    if (request.speedLimit > 0 && !cap.rateLimit) return false;
-    if (!request.resume && !cap.resume) return false;
+bool Satisfies(const Request& request, const Capability& cap, std::string* why = nullptr) {
+    if (!SelectKind(request, cap)) {
+        if (why) *why = "不支持该链接类型";
+        return false;
+    }
+    if (request.splits > 0 && cap.maxSplits > 0 && request.splits > cap.maxSplits) {
+        if (why) {
+            *why = "分段 " + std::to_string(request.splits) + " 超过上限 " +
+                   std::to_string(cap.maxSplits);
+        }
+        return false;
+    }
+    if (request.connections > 0 && cap.maxConnections > 0 &&
+        request.connections > cap.maxConnections) {
+        if (why) {
+            *why = "连接数 " + std::to_string(request.connections) + " 超过上限 " +
+                   std::to_string(cap.maxConnections);
+        }
+        return false;
+    }
+    if (request.speedLimit > 0 && !cap.rateLimit) {
+        if (why) *why = "不支持限速";
+        return false;
+    }
+    if (!request.resume && !cap.resume) {
+        if (why) *why = "不支持续传";
+        return false;
+    }
     return true;
 }
 
@@ -73,14 +95,28 @@ std::vector<EngineId> Dispatcher::Available() const {
     return ids;
 }
 
-EnginePtr Dispatcher::Pick(const Request& request) const {
+bool Dispatcher::CapabilityOf(EngineId id, Capability& out) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    EnginePtr engine = FindById(id);
+    if (!engine) return false;
+    out = engine->capability();
+    return true;
+}
+
+EnginePtr Dispatcher::Pick(const Request& request, std::string* why) const {
     std::lock_guard<std::mutex> lock(mutex_);
 
     if (!request.autoPick) {
         EnginePtr preferred = FindById(request.preferred);
-        if (!preferred) return nullptr;
-        if (!preferred->CanHandle(request)) return nullptr;
-        if (!Satisfies(request, preferred->capability())) return nullptr;
+        if (!preferred) {
+            if (why) *why = "引擎未安装";
+            return nullptr;
+        }
+        if (!preferred->CanHandle(request)) {
+            if (why) *why = "引擎不支持该链接类型";
+            return nullptr;
+        }
+        if (!Satisfies(request, preferred->capability(), why)) return nullptr;
         return preferred;
     }
 
@@ -106,13 +142,14 @@ DispatchResult Dispatcher::Submit(const Request& request) {
     DispatchResult result;
     result.engine = request.preferred;
 
-    EnginePtr engine = Pick(request);
+    std::string why;
+    EnginePtr engine = Pick(request, &why);
     if (!engine) {
         std::lock_guard<std::mutex> lock(mutex_);
         EnginePtr preferred = FindById(request.preferred);
-        if (!request.autoPick && preferred && preferred->CanHandle(request)) {
+        if (!request.autoPick && preferred) {
             result.code = 409;
-            result.message = "engine capability does not satisfy the request";
+            result.message = preferred->name() + "：" + (why.empty() ? "能力不满足请求" : why);
         } else {
             result.code = 404;
             result.message = "no engine can handle this request";
@@ -123,7 +160,7 @@ DispatchResult Dispatcher::Submit(const Request& request) {
     JobId jobId = 0;
     if (!engine->Submit(request, jobId)) {
         result.code = 500;
-        result.message = "engine rejected the job";
+        result.message = engine->name() + "：启动失败";
         return result;
     }
 
