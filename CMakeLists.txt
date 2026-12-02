@@ -123,6 +123,9 @@ add_executable(ints-dl WIN32
   ${INTSDL_RC}
 )
 target_link_libraries(ints-dl PRIVATE ints_boot volt_core volt_engines ints_webview xgnet xgproc xgcfg dwmapi user32)
+# WebView2Loader.dll 不打在 exe 旁边，改为延迟加载，运行时从 .ints-dl\runtime 取
+target_link_options(ints-dl PRIVATE "/DELAYLOAD:WebView2Loader.dll")
+target_link_libraries(ints-dl PRIVATE delayimp)
 
 add_custom_command(TARGET ints-dl POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different

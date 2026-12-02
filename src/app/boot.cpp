@@ -279,6 +279,12 @@ RuntimeState EnsureRuntime(const Paths& paths, std::wstring* err) {
         return RuntimeState::Ready;
     }
 
+    /* 开发态：没有内嵌 payload 时，POST_BUILD 已经往 runtime 放过引擎二进制，
+       直接复用，别按“缺包”判死 */
+    if (!expected.valid && xgfs::IsDir(paths.runtime)) {
+        return RuntimeState::Ready;
+    }
+
     bool isTemp = false;
     std::wstring zipPath = MaterializePayload(paths, isTemp, err);
     if (zipPath.empty()) return RuntimeState::Failed;

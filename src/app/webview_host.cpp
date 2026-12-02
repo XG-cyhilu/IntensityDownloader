@@ -284,6 +284,20 @@ bool WebViewHost::Create(HWND parent, const std::wstring& assetDir, const std::w
                        ICoreWebView2CompositionController* controller) -> HRESULT {
                     if (FAILED(controllerResult) || !controller) {
                         PhaseLog("composition-create-fail");
+                        /* 合成控制器拿不到（旧系统 / 配置目录被占用）时退回普通控制器，
+                           否则窗口只剩白底 */
+                        auto* fallback = new ControllerCallback(
+                            [impl](HRESULT result2, ICoreWebView2Controller* created) -> HRESULT {
+                                if (FAILED(result2) || !created) {
+                                    PhaseLog("controller-create-fail");
+                                    return S_OK;
+                                }
+                                PhaseLog("controller-fallback");
+                                impl->CompleteSetup(created);
+                                return S_OK;
+                            });
+                        impl->env->CreateCoreWebView2Controller(impl->hwnd, fallback);
+                        fallback->Release();
                         return S_OK;
                     }
                     impl->AttachComposition(controller);

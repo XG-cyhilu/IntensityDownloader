@@ -422,6 +422,10 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     if (!boot.ok) return 1;
     PhaseLog("boot-done");
 
+    /* WebView2Loader.dll 不随 exe 分发：延迟加载，首次启动由 payload 解到 runtime */
+    ::SetDllDirectoryW(boot.paths.runtime.c_str());
+    PhaseLog("dll-dir runtime");
+
     /* Volt：按 runtime 目录里实际存在的二进制注册引擎 */
     volt::Dispatcher dispatcher;
     {
@@ -433,8 +437,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         PhaseLog(("engines=" + std::to_string(count)).c_str());
     }
 
-    const std::wstring frontendDir = xgfs::Join(boot.paths.exeDir, L"frontend");
-    const std::wstring webviewData = xgfs::Join(boot.paths.runtime, L"webview2");
+    const std::wstring frontendDir = xgfs::Join(boot.paths.runtime, L"frontend");
+    const std::wstring webviewData = xgfs::Join(boot.paths.root, L"webview2");
     std::string dirErr;
     xgfs::EnsureDir(webviewData, &dirErr);
 

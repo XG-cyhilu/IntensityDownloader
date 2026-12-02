@@ -40,6 +40,24 @@ cmake -S . -B build/core -G "Visual Studio 17 2022" -A x64
 cmake --build build/core --config Release --target ints-dl
 ```
 
+### 单 exe 分发
+
+运行时可执行文件（aria2c、got、gdl、bt-agent、hydra.dll、WebView2Loader.dll）和前端一起打进
+`payload.zip`，再由 CMake 作为资源嵌入 `ints-dl.exe`：
+
+```powershell
+pwsh tools/make_payload.ps1
+cmake -S . -B build/core -G "Visual Studio 17 2022" -A x64 `
+  -DINTSDL_PAYLOAD_ZIP=build/payload/payload.zip `
+  -DINTSDL_PAYLOAD_MANIFEST=build/payload/manifest.json
+cmake --build build/core --config Release --target ints-dl
+```
+
+发布时只需要 `build/core/Release/ints-dl.exe` 一个文件；首次运行把 payload 解到
+`.ints-dl/runtime`（带清单 CRC 校验，升级后自动替换），之后启动直接复用。WebView2Loader
+走延迟加载，从 runtime 目录取，所以 exe 旁边不需要任何 DLL。目标机仍需装有 WebView2 Runtime
+（Win10/11 一般随 Edge 自带）。
+
 第三方源码随仓库提供（各自保留原许可证，清单见 `third_party/NOTICE.md`），只需编出二进制：
 
 - `third_party/zoe` → 编出 `build/zoe/lib/Release/zoe-static.lib`
