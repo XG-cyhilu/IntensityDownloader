@@ -37,7 +37,7 @@ add_library(ints_boot STATIC
   src/app/boot.cpp
 )
 target_include_directories(ints_boot PUBLIC src)
-target_link_libraries(ints_boot PUBLIC xgzip xgfs xgcfg)
+target_link_libraries(ints_boot PUBLIC xgzip xgfs xgcfg advapi32)
 target_link_libraries(ints_boot PRIVATE user32)
 
 set(ZOE_ROOT "${CMAKE_SOURCE_DIR}/third_party/zoe" CACHE PATH "Zoe 源码根目录")
@@ -95,7 +95,7 @@ target_link_libraries(engine_bt_smoke PRIVATE volt_engines volt_core xgnet xgpro
 set_target_properties(engine_bt_smoke PROPERTIES OUTPUT_NAME engine-bt-smoke)
 
 add_executable(boot_smoke tests/boot_smoke.cpp)
-target_link_libraries(boot_smoke PRIVATE ints_boot xgzip xgfs xgcfg user32)
+target_link_libraries(boot_smoke PRIVATE ints_boot xgzip xgfs xgcfg user32 advapi32)
 set_target_properties(boot_smoke PROPERTIES OUTPUT_NAME boot-smoke)
 
 # 内嵌运行时：提供 payload.zip 与 manifest.json 时打进 exe 资源
@@ -122,7 +122,7 @@ add_executable(ints-dl WIN32
   src/app/main.cpp
   ${INTSDL_RC}
 )
-target_link_libraries(ints-dl PRIVATE ints_boot volt_core volt_engines ints_webview xgnet xgproc xgcfg dwmapi user32)
+target_link_libraries(ints-dl PRIVATE ints_boot volt_core volt_engines ints_webview xgnet xgproc xgcfg dwmapi user32 advapi32)
 # WebView2Loader.dll 不打在 exe 旁边，改为延迟加载，运行时从 .ints-dl\runtime 取
 target_link_options(ints-dl PRIVATE "/DELAYLOAD:WebView2Loader.dll")
 target_link_libraries(ints-dl PRIVATE delayimp)

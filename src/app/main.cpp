@@ -8,8 +8,11 @@
 #include <objbase.h>
 #include <shellapi.h>
 #include <cstdlib>
+#include <atomic>
+#include <cmath>
 #include <mutex>
 #include <string>
+#include <thread>
 #include <vector>
 
 #include "app/boot.h"
@@ -232,6 +235,161 @@ void ApplyWindowBlur(HWND hwnd, bool enable, COLORREF tint, BYTE alpha) {
     ::InvalidateRect(hwnd, nullptr, TRUE);
 }
 
+/* ---- 启动页：C++ 原生绘制 ---- */
+
+constexpr UINT kBootPhaseMessage = WM_APP + 3;
+constexpr UINT kBootDoneMessage = WM_APP + 4;
+constexpr UINT_PTR kSplashTimer = 7;
+
+enum class StepState { Pending, Running, Done, Failed };
+
+struct SplashStep {
+    std::wstring label;
+    std::wstring detail;
+    StepState state = StepState::Pending;
+};
+
+SplashStep g_steps[3] = {
+    {L"检测 WebView2 Runtime", L"等待", StepState::Pending},
+    {L"读取配置", L"等待", StepState::Pending},
+    {L"启动下载核心", L"等待", StepState::Pending},
+};
+
+int g_spinAngle = 0;
+bool g_splashTimerOn = false;
+std::atomic<bool> g_bootDone{false};
+
+struct BootPhaseMessage {
+    int step = 0;
+    int state = 0;
+    std::wstring detail;
+};
+
+void DrawSpinner(HDC dc, int cx, int cy, COLORREF color) {
+    const int radius = 18;
+    const int segments = 28;
+    const double start = g_spinAngle * 3.14159265358979323846 / 180.0;
+    const double sweep = 300.0 * 3.14159265358979323846 / 180.0;
+    POINT points[segments + 1]{};
+    for (int i = 0; i <= segments; ++i) {
+        const double angle = start + sweep * i / segments;
+        points[i].x = cx + static_cast<int>(std::lround(std::cos(angle) * radius));
+        points[i].y = cy + static_cast<int>(std::lround(std::sin(angle) * radius));
+    }
+    HPEN pen = ::CreatePen(PS_SOLID, 3, color);
+    HGDIOBJ oldPen = ::SelectObject(dc, pen);
+    ::Polyline(dc, points, segments + 1);
+    ::SelectObject(dc, oldPen);
+    ::DeleteObject(pen);
+}
+
+void DrawStepIcon(HDC dc, int cx, int cy, StepState state, COLORREF mute, COLORREF accent,
+                  COLORREF green, COLORREF red) {
+    if (state == StepState::Pending) {
+        HPEN pen = ::CreatePen(PS_SOLID, 1, mute);
+        HGDIOBJ old = ::SelectObject(dc, pen);
+        HGDIOBJ oldBrush = ::SelectObject(dc, ::GetStockObject(NULL_BRUSH));
+        ::Ellipse(dc, cx - 6, cy - 6, cx + 6, cy + 6);
+        ::SelectObject(dc, oldBrush);
+        ::SelectObject(dc, old);
+        ::DeleteObject(pen);
+        return;
+    }
+    if (state == StepState::Running) {
+        HBRUSH brush = ::CreateSolidBrush(accent);
+        HGDIOBJ old = ::SelectObject(dc, brush);
+        HGDIOBJ oldPen = ::SelectObject(dc, ::GetStockObject(NULL_PEN));
+        ::Ellipse(dc, cx - 5, cy - 5, cx + 5, cy + 5);
+        ::SelectObject(dc, oldPen);
+        ::SelectObject(dc, old);
+        ::DeleteObject(brush);
+        return;
+    }
+
+    const COLORREF color = state == StepState::Failed ? red : green;
+    HPEN pen = ::CreatePen(PS_SOLID, 2, color);
+    HGDIOBJ old = ::SelectObject(dc, pen);
+    if (state == StepState::Done) {
+        POINT p[] = {{cx - 6, cy}, {cx - 2, cy + 4}, {cx + 7, cy - 5}};
+        ::Polyline(dc, p, 3);
+    } else {
+        POINT p1[] = {{cx - 5, cy - 5}, {cx + 5, cy + 5}};
+        POINT p2[] = {{cx + 5, cy - 5}, {cx - 5, cy + 5}};
+        ::Polyline(dc, p1, 2);
+        ::Polyline(dc, p2, 2);
+    }
+    ::SelectObject(dc, old);
+    ::DeleteObject(pen);
+}
+
+void DrawSplash(HDC dc, const RECT& client) {
+    const COLORREF back = g_lightTheme ? RGB(243, 243, 243) : RGB(31, 31, 31);
+    const COLORREF ink = g_lightTheme ? RGB(27, 27, 27) : RGB(255, 255, 255);
+    const COLORREF mute = g_lightTheme ? RGB(138, 138, 138) : RGB(154, 154, 154);
+    const COLORREF accent = g_lightTheme ? RGB(15, 108, 189) : RGB(96, 165, 250);
+    const COLORREF green = g_lightTheme ? RGB(16, 124, 16) : RGB(108, 203, 95);
+    const COLORREF red = g_lightTheme ? RGB(196, 43, 28) : RGB(255, 153, 164);
+
+    HBRUSH brush = ::CreateSolidBrush(back);
+    ::FillRect(dc, &client, brush);
+    ::DeleteObject(brush);
+    ::SetBkMode(dc, TRANSPARENT);
+
+    const int width = client.right - client.left;
+    const int cx = client.left + width / 2;
+    const int cy = client.top + (client.bottom - client.top) / 2;
+
+    LOGFONTW lf{};
+    lf.lfHeight = -30;
+    lf.lfWeight = FW_SEMIBOLD;
+    wcscpy_s(lf.lfFaceName, L"Segoe UI");
+    HFONT title = ::CreateFontIndirectW(&lf);
+    HGDIOBJ oldFont = ::SelectObject(dc, title);
+    ::SetTextColor(dc, ink);
+    RECT titleRect{client.left, cy - 190, client.right, cy - 148};
+    ::DrawTextW(dc, L"Intensity Downloader", -1, &titleRect,
+                DT_CENTER | DT_SINGLELINE | DT_VCENTER);
+
+    DrawSpinner(dc, cx, cy - 100, accent);
+
+    const int blockWidth = 470;
+    const int left = cx - blockWidth / 2;
+    const int rowHeight = 54;
+    const int top = cy - 56;
+
+    for (int i = 0; i < 3; ++i) {
+        const int rowTop = top + i * rowHeight;
+        DrawStepIcon(dc, left + 9, rowTop + 13, g_steps[i].state, mute, accent, green, red);
+
+        LOGFONTW labelFont{};
+        labelFont.lfHeight = -15;
+        labelFont.lfWeight = g_steps[i].state == StepState::Pending ? FW_NORMAL : FW_SEMIBOLD;
+        wcscpy_s(labelFont.lfFaceName, L"Segoe UI");
+        HFONT label = ::CreateFontIndirectW(&labelFont);
+        ::SelectObject(dc, label);
+        ::SetTextColor(dc, g_steps[i].state == StepState::Pending ? mute : ink);
+        RECT labelRect{left + 28, rowTop, client.right - 24, rowTop + 24};
+        ::DrawTextW(dc, g_steps[i].label.c_str(), -1, &labelRect,
+                    DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+
+        LOGFONTW detailFont{};
+        detailFont.lfHeight = -12;
+        detailFont.lfWeight = FW_NORMAL;
+        wcscpy_s(detailFont.lfFaceName, L"Segoe UI");
+        HFONT detail = ::CreateFontIndirectW(&detailFont);
+        ::SelectObject(dc, detail);
+        ::SetTextColor(dc, mute);
+        RECT detailRect{left + 28, rowTop + 22, client.right - 24, rowTop + 46};
+        ::DrawTextW(dc, g_steps[i].detail.c_str(), -1, &detailRect,
+                    DT_LEFT | DT_SINGLELINE | DT_VCENTER);
+        ::DeleteObject(detail);
+        ::DeleteObject(label);
+    }
+
+    ::SelectObject(dc, oldFont);
+    ::DeleteObject(title);
+}
+
 LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {
     switch (message) {
         case WM_SIZE: {
@@ -254,6 +412,31 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) 
             ::DeleteObject(brush);
             return 1;
         }
+        case WM_TIMER:
+            if (wParam == kSplashTimer && g_splashTimerOn) {
+                g_spinAngle = (g_spinAngle + 14) % 360;
+                ::InvalidateRect(hwnd, nullptr, FALSE);
+            }
+            return 0;
+        case kBootPhaseMessage: {
+            auto* msg = reinterpret_cast<BootPhaseMessage*>(lParam);
+            if (msg && msg->step >= 0 && msg->step < 3) {
+                StepState state = StepState::Pending;
+                switch (static_cast<ints::app::BootPhaseState>(msg->state)) {
+                    case ints::app::BootPhaseState::Running: state = StepState::Running; break;
+                    case ints::app::BootPhaseState::Done: state = StepState::Done; break;
+                    case ints::app::BootPhaseState::Failed: state = StepState::Failed; break;
+                }
+                g_steps[msg->step].state = state;
+                if (!msg->detail.empty()) g_steps[msg->step].detail = msg->detail;
+                ::InvalidateRect(hwnd, nullptr, FALSE);
+            }
+            delete msg;
+            return 0;
+        }
+        case kBootDoneMessage:
+            g_bootDone.store(true);
+            return 0;
         case WM_PAINT: {
             if (g_acrylicMode) {
                 PAINTSTRUCT ps{};
@@ -265,45 +448,18 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) 
                 ::EndPaint(hwnd, &ps);
                 return 0;
             }
-            if (g_host && g_host->Ready()) break;
+            if (g_host && g_host->Ready()) {
+                if (g_splashTimerOn) {
+                    ::KillTimer(hwnd, kSplashTimer);
+                    g_splashTimerOn = false;
+                }
+                break;
+            }
             PAINTSTRUCT ps{};
             HDC dc = ::BeginPaint(hwnd, &ps);
-            RECT area = ps.rcPaint;
-            const COLORREF back = g_lightTheme ? RGB(243, 243, 243) : RGB(31, 31, 31);
-            const COLORREF ink = g_lightTheme ? RGB(27, 27, 27) : RGB(255, 255, 255);
-            const COLORREF mute = g_lightTheme ? RGB(138, 138, 138) : RGB(154, 154, 154);
-            HBRUSH brush = ::CreateSolidBrush(back);
-            ::FillRect(dc, &area, brush);
-            ::DeleteObject(brush);
-
             RECT client{};
             ::GetClientRect(hwnd, &client);
-            const int cx = (client.right - client.left) / 2;
-            const int cy = (client.bottom - client.top) / 2;
-
-            ::SetBkMode(dc, TRANSPARENT);
-            LOGFONTW lf{};
-            lf.lfHeight = -32;
-            lf.lfWeight = FW_SEMIBOLD;
-            ::wcscpy_s(lf.lfFaceName, L"Segoe UI");
-            HFONT title = ::CreateFontIndirectW(&lf);
-            HFONT old = static_cast<HFONT>(::SelectObject(dc, title));
-            ::SetTextColor(dc, ink);
-            const wchar_t* name = L"Intensity Downloader";
-            RECT titleRect{0, cy - 40, client.right, cy + 4};
-            ::DrawTextW(dc, name, -1, &titleRect, DT_CENTER | DT_SINGLELINE | DT_VCENTER);
-
-            lf.lfHeight = -15;
-            lf.lfWeight = FW_NORMAL;
-            HFONT sub = ::CreateFontIndirectW(&lf);
-            ::SelectObject(dc, sub);
-            ::SetTextColor(dc, mute);
-            RECT subRect{0, cy + 6, client.right, cy + 40};
-            ::DrawTextW(dc, L"正在启动下载核心…", -1, &subRect, DT_CENTER | DT_SINGLELINE | DT_TOP);
-
-            ::SelectObject(dc, old);
-            ::DeleteObject(title);
-            ::DeleteObject(sub);
+            DrawSplash(dc, client);
             ::EndPaint(hwnd, &ps);
             return 0;
         }
@@ -418,30 +574,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
     /* 让 WebView2 从第一帧就以全透明合成，避免交换链被建成不透明 */
     ::SetEnvironmentVariableW(L"WEBVIEW2_DEFAULT_BACKGROUND_COLOR", L"0x00000000");
 
-    const ints::app::BootResult boot = ints::app::Boot(nullptr);
-    if (!boot.ok) return 1;
-    PhaseLog("boot-done");
-
-    /* WebView2Loader.dll 不随 exe 分发：延迟加载，首次启动由 payload 解到 runtime */
-    ::SetDllDirectoryW(boot.paths.runtime.c_str());
-    PhaseLog("dll-dir runtime");
-
-    /* Volt：按 runtime 目录里实际存在的二进制注册引擎 */
-    volt::Dispatcher dispatcher;
-    {
-        volt::engines::EngineLaunchOptions options;
-        options.runtimeDir = boot.paths.runtime;
-        options.defaultDir = boot.downloadsDir;
-        options.stateDir = boot.paths.root;
-        const int count = volt::engines::RegisterBuiltinEngines(dispatcher, options);
-        PhaseLog(("engines=" + std::to_string(count)).c_str());
-    }
-
-    const std::wstring frontendDir = xgfs::Join(boot.paths.runtime, L"frontend");
-    const std::wstring webviewData = xgfs::Join(boot.paths.root, L"webview2");
-    std::string dirErr;
-    xgfs::EnsureDir(webviewData, &dirErr);
-
+    /* 先建窗口，让启动检查的每一步都能实时画出来 */
     WNDCLASSEXW wc{};
     wc.cbSize = sizeof(wc);
     wc.style = CS_HREDRAW | CS_VREDRAW;
@@ -463,7 +596,74 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
                                   instance, nullptr);
     if (!hwnd) return 1;
 
+    g_uiHwnd = hwnd;
     g_backdropSupported = IsWindowsEleven() && ApplyBackdrop(hwnd, true, false);
+    ::ShowWindow(hwnd, SW_SHOW);
+    ::UpdateWindow(hwnd);
+    ::SetTimer(hwnd, kSplashTimer, 40, nullptr);
+    g_splashTimerOn = true;
+
+    ints::app::BootResult boot;
+    std::thread bootThread([hwnd, &boot] {
+        auto progress = [hwnd](ints::app::BootPhase phase, ints::app::BootPhaseState state,
+                               const std::wstring& detail) {
+            auto* msg = new BootPhaseMessage{static_cast<int>(phase), static_cast<int>(state),
+                                             detail};
+            if (!::PostMessageW(hwnd, kBootPhaseMessage, 0, reinterpret_cast<LPARAM>(msg))) {
+                delete msg;
+            }
+        };
+        boot = ints::app::Boot(hwnd, progress);
+        ::PostMessageW(hwnd, kBootDoneMessage, 0, 0);
+    });
+
+    bool quitDuringBoot = false;
+    MSG bootMsg{};
+    while (!g_bootDone.load()) {
+        if (::PeekMessageW(&bootMsg, nullptr, 0, 0, PM_REMOVE)) {
+            if (bootMsg.message == WM_QUIT) {
+                quitDuringBoot = true;
+                break;
+            }
+            ::TranslateMessage(&bootMsg);
+            ::DispatchMessageW(&bootMsg);
+        } else {
+            ::Sleep(10);
+        }
+    }
+    if (quitDuringBoot) {
+        bootThread.detach();
+        return 0;
+    }
+    bootThread.join();
+
+    if (!boot.ok) return 1;
+    PhaseLog("boot-done");
+
+    /* WebView2Loader.dll 不随 exe 分发：延迟加载，首次启动由 payload 解到 runtime */
+    ::SetDllDirectoryW(boot.paths.runtime.c_str());
+    PhaseLog("dll-dir runtime");
+
+    /* Volt：按 runtime 目录里实际存在的二进制注册引擎 */
+    volt::Dispatcher dispatcher;
+    {
+        volt::engines::EngineLaunchOptions options;
+        options.runtimeDir = boot.paths.runtime;
+        options.defaultDir = boot.downloadsDir;
+        options.stateDir = boot.paths.root;
+        const int count = volt::engines::RegisterBuiltinEngines(dispatcher, options);
+        PhaseLog(("engines=" + std::to_string(count)).c_str());
+        g_steps[2].state = count > 0 ? StepState::Done : StepState::Failed;
+        g_steps[2].detail = count > 0
+            ? (L"下载核心已启动，引擎 " + std::to_wstring(count) + L" 个")
+            : L"没有找到任何引擎二进制";
+        if (g_uiHwnd) ::InvalidateRect(g_uiHwnd, nullptr, FALSE);
+    }
+
+    const std::wstring frontendDir = xgfs::Join(boot.paths.runtime, L"frontend");
+    const std::wstring webviewData = xgfs::Join(boot.paths.root, L"webview2");
+    std::string dirErr;
+    xgfs::EnsureDir(webviewData, &dirErr);
 
     ints::app::WebViewHost host;
     g_host = &host;

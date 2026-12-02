@@ -208,7 +208,47 @@ bool DrivePresent(const std::wstring& path) {
     return (mask & (1u << index)) != 0;
 }
 
+bool ReadRegistryString(HKEY root, const wchar_t* subKey, const wchar_t* valueName,
+                        std::wstring& out) {
+    HKEY key = nullptr;
+    if (::RegOpenKeyExW(root, subKey, 0, KEY_READ, &key) != ERROR_SUCCESS) return false;
+
+    wchar_t buffer[256]{};
+    DWORD size = sizeof(buffer) - sizeof(wchar_t);
+    DWORD type = 0;
+    const LONG rc = ::RegQueryValueExW(key, valueName, nullptr, &type,
+                                       reinterpret_cast<LPBYTE>(buffer), &size);
+    ::RegCloseKey(key);
+    if (rc != ERROR_SUCCESS || type != REG_SZ) return false;
+
+    out.assign(buffer, size / sizeof(wchar_t));
+    while (!out.empty() && out.back() == L'\0') out.pop_back();
+    return !out.empty();
+}
+
 }  // namespace
+
+bool DetectWebView2Runtime(std::wstring* version) {
+    const wchar_t* subKeys[] = {
+        L"Software\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        L"SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\"
+        L"{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        L"SOFTWARE\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+    };
+
+    for (const wchar_t* subKey : subKeys) {
+        std::wstring pv;
+        if (ReadRegistryString(HKEY_CURRENT_USER, subKey, L"pv", pv) && pv != L"0.0.0.0") {
+            if (version) *version = pv;
+            return true;
+        }
+        if (ReadRegistryString(HKEY_LOCAL_MACHINE, subKey, L"pv", pv) && pv != L"0.0.0.0") {
+            if (version) *version = pv;
+            return true;
+        }
+    }
+    return false;
+}
 
 Paths ResolvePaths() {
     Paths paths;
@@ -416,21 +456,43 @@ bool PromptRepickDownloads(HWND owner, const std::wstring& badDir, const std::ws
     return false;
 }
 
-BootResult Boot(HWND owner) {
+BootResult Boot(HWND owner, const BootProgressFn& progress) {
     BootResult result;
     result.paths = ResolvePaths();
 
+    auto report = [&](BootPhase phase, BootPhaseState state, const std::wstring& detail) {
+        if (progress) progress(phase, state, detail);
+    };
+
+    /* 第一步：WebView2 Runtime 是否装了（查 EdgeUpdate 注册表里的 pv） */
+    report(BootPhase::WebView2, BootPhaseState::Running, L"检查 EdgeUpdate 注册表…");
+    std::wstring webviewVersion;
+    if (!DetectWebView2Runtime(&webviewVersion)) {
+        report(BootPhase::WebView2, BootPhaseState::Failed, L"未检测到 WebView2 Runtime");
+        result.message = L"未安装 Microsoft Edge WebView2 Runtime，界面无法启动。\n"
+                         L"请从 https://developer.microsoft.com/microsoft-edge/webview2/ 安装后重试。";
+        ::MessageBoxW(owner, result.message.c_str(), L"Intensity Downloader 启动失败",
+                      MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
+        return result;
+    }
+    report(BootPhase::WebView2, BootPhaseState::Done, L"已安装 " + webviewVersion);
+
+    /* 第二步：读配置（首次运行生成默认配置），顺带校验下载目录 */
+    report(BootPhase::Config, BootPhaseState::Running, L"读取 ints.dl.config.json…");
     std::wstring err;
-    result.runtime = EnsureRuntime(result.paths, &err);
-    if (result.runtime == RuntimeState::Failed) {
+    std::string dirErr;
+    if (!xgfs::EnsureDir(result.paths.root, &dirErr)) {
+        err = L"无法创建数据目录：" + std::wstring(dirErr.begin(), dirErr.end());
+        report(BootPhase::Config, BootPhaseState::Failed, err);
         result.message = err;
-        ::MessageBoxW(owner, (L"运行时组件准备失败：\n" + err).c_str(),
+        ::MessageBoxW(owner, (L"配置初始化失败：\n" + err).c_str(),
                       L"Intensity Downloader 启动失败", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
         return result;
     }
-
+    const bool configExisted = xgfs::IsFile(result.paths.config);
     result.configOk = LoadOrCreateConfig(result.paths, result.config, &err);
     if (!result.configOk) {
+        report(BootPhase::Config, BootPhaseState::Failed, err);
         result.message = err;
         ::MessageBoxW(owner, (L"配置初始化失败：\n" + err).c_str(),
                       L"Intensity Downloader 启动失败", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
@@ -444,6 +506,7 @@ BootResult Boot(HWND owner) {
     if (check != DirCheck::Ok) {
         bool useDefault = false;
         if (!PromptRepickDownloads(owner, result.downloadsDir, result.paths.downloads, useDefault)) {
+            report(BootPhase::Config, BootPhaseState::Failed, L"下载目录不可用，用户中止");
             result.message = L"用户中止：下载目录不可用";
             return result;
         }
@@ -453,6 +516,7 @@ BootResult Boot(HWND owner) {
             std::string fsErr;
             if (!xgfs::EnsureDir(result.downloadsDir, &fsErr) ||
                 CheckDownloadsDir(result.downloadsDir, nullptr) != DirCheck::Ok) {
+                report(BootPhase::Config, BootPhaseState::Failed, L"默认下载目录也无法使用");
                 result.message = L"默认下载目录也无法使用";
                 ::MessageBoxW(owner, result.message.c_str(), L"Intensity Downloader 启动失败",
                               MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
@@ -463,6 +527,22 @@ BootResult Boot(HWND owner) {
             result.config.Save(nullptr, true);
         }
     }
+    report(BootPhase::Config, BootPhaseState::Done,
+           configExisted ? L"配置已加载" : L"首次运行，已生成默认配置");
+
+    /* 第三步：运行时组件（内嵌 payload 解压/校验），引擎注册在 UI 线程接着做 */
+    report(BootPhase::Runtime, BootPhaseState::Running, L"校验并解压运行时组件…");
+    result.runtime = EnsureRuntime(result.paths, &err);
+    if (result.runtime == RuntimeState::Failed) {
+        report(BootPhase::Runtime, BootPhaseState::Failed, err);
+        result.message = err;
+        ::MessageBoxW(owner, (L"运行时组件准备失败：\n" + err).c_str(),
+                      L"Intensity Downloader 启动失败", MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
+        return result;
+    }
+    report(BootPhase::Runtime, BootPhaseState::Done,
+           result.runtime == RuntimeState::Repaired ? L"运行时组件已重新解压"
+                                                    : L"运行时组件已就绪");
 
     result.ok = true;
     return result;

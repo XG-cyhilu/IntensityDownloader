@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -54,6 +55,12 @@ DirCheck CheckDownloadsDir(const std::wstring& dir, std::wstring* reason);
 bool PromptRepickDownloads(HWND owner, const std::wstring& badDir, const std::wstring& defaultDir,
                            bool& useDefault);
 
+enum class BootPhase { WebView2, Config, Runtime };
+
+enum class BootPhaseState { Running, Done, Failed };
+
+using BootProgressFn = std::function<void(BootPhase, BootPhaseState, const std::wstring&)>;
+
 struct BootResult {
     bool ok = false;
     RuntimeState runtime = RuntimeState::Failed;
@@ -64,6 +71,8 @@ struct BootResult {
     xgcfg::Config config;
 };
 
-BootResult Boot(HWND owner);
+bool DetectWebView2Runtime(std::wstring* version);
+
+BootResult Boot(HWND owner, const BootProgressFn& progress = {});
 
 }  // namespace ints::app
