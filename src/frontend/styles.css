@@ -556,6 +556,54 @@ button, input, select { font: inherit; color: inherit; }
   transition: border-color var(--motion-fast), background var(--motion-fast);
 }
 .input:focus { background: var(--layer); border-bottom-color: var(--accent); }
+
+/* ---- 自绘下拉（Fluent 2 Combobox） ---- */
+.combo { position: relative; }
+
+.combo-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; text-align: left; cursor: default;
+  padding: 0 10px;
+}
+.combo-trigger:hover { background: var(--layer-2); }
+.combo-trigger:focus-visible { background: var(--layer); border-bottom-color: var(--accent); }
+.combo-trigger[aria-expanded="true"] { background: var(--layer); border-bottom-color: var(--accent); }
+
+.combo-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo-caret { flex: none; color: var(--text-2); transition: transform var(--motion-fast); }
+.combo.is-open .combo-caret { transform: rotate(180deg); }
+
+.combo-menu {
+  position: fixed; z-index: 90;
+  margin: 0; padding: 4px; box-sizing: border-box;
+  max-height: 320px; overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text-3) 60%, transparent) transparent;
+  list-style: none;
+  border: 1px solid var(--stroke-2);
+  border-radius: calc(var(--radius-control) + 2px);
+  background: var(--layer-2);
+  box-shadow: var(--shadow-flyout);
+}
+
+.combo-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 32px; padding: 0 10px;
+  border-radius: var(--radius-control);
+  color: var(--text-1);
+  cursor: default;
+}
+.combo-option:hover, .combo-option.is-hover { background: var(--fill-subtle); }
+.combo-option.is-selected { color: var(--text-1); }
+.combo-check { flex: none; color: var(--accent); opacity: 0; }
+.combo-option.is-selected .combo-check { opacity: 1; }
+
+.combo-menu::-webkit-scrollbar { width: 6px; }
+.combo-menu::-webkit-scrollbar-track { background: transparent; }
+.combo-menu::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-3) 55%, transparent);
+}
 .field-grid { display: grid; grid-template-columns: 1fr 120px; gap: 10px; }
 .dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; }
 

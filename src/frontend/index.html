@@ -229,19 +229,52 @@
     </label>
 
     <div class="field-grid">
-      <label class="field">
-        <span class="field-label">引擎</span>
-        <select class="input" id="new-engine">
-          <option value="auto">自动选择</option>
-          <option value="aria2">aria2</option>
-          <option value="zoe">Zoe</option>
-          <option value="hydra">hydra</option>
-          <option value="got">got</option>
-          <option value="gdl">gdl</option>
-          <option value="gobt">go-bt</option>
-          <option value="ed2k">ed2k</option>
-        </select>
-      </label>
+      <div class="field">
+        <span class="field-label" id="new-engine-label">引擎</span>
+        <div class="combo" id="new-engine" data-value="auto">
+          <button type="button" class="input combo-trigger" role="combobox"
+                  aria-haspopup="listbox" aria-expanded="false" aria-labelledby="new-engine-label">
+            <span class="combo-text">自动选择</span>
+            <svg class="combo-caret" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M4 6.2l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+          </button>
+          <ul class="combo-menu" role="listbox" aria-labelledby="new-engine-label" hidden>
+            <li class="combo-option is-selected" role="option" data-value="auto" aria-selected="true">
+              <span>自动选择</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="aria2">
+              <span>aria2</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="zoe">
+              <span>Zoe</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="hydra">
+              <span>hydra</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="got">
+              <span>got</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="gdl">
+              <span>gdl</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="gobt">
+              <span>go-bt</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+            <li class="combo-option" role="option" data-value="ed2k">
+              <span>ed2k</span>
+              <svg class="combo-check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.4l3.2 3.2 6.8-6.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </li>
+          </ul>
+        </div>
+      </div>
       <label class="field">
         <span class="field-label">分段</span>
         <input class="input" id="new-splits" type="number" min="1" max="64" value="16">

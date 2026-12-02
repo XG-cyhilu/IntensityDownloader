@@ -442,6 +442,108 @@ document.getElementById('btn-open-dir').addEventListener('click', () => {
   toast(`已请求打开：${settings.dir}`);
 });
 
+/* ================= 自绘下拉 ================= */
+
+function comboSet(root, value) {
+  if (root && root._comboSet) root._comboSet(value);
+}
+
+function initCombo(root) {
+  const trigger = root.querySelector('.combo-trigger');
+  const menu = root.querySelector('.combo-menu');
+  const text = root.querySelector('.combo-text');
+  const options = () => Array.from(menu.querySelectorAll('.combo-option'));
+  let hover = -1;
+
+  function paint(value) {
+    root.dataset.value = value;
+    options().forEach((option) => {
+      const selected = option.dataset.value === value;
+      option.classList.toggle('is-selected', selected);
+      option.setAttribute('aria-selected', String(selected));
+      if (selected) text.textContent = option.querySelector('span').textContent;
+    });
+  }
+
+  function highlight(index) {
+    const items = options();
+    hover = Math.max(0, Math.min(items.length - 1, index));
+    items.forEach((item, i) => item.classList.toggle('is-hover', i === hover));
+    items[hover].scrollIntoView({ block: 'nearest' });
+  }
+
+  function placeMenu() {
+    const rect = trigger.getBoundingClientRect();
+    menu.style.width = `${rect.width}px`;
+    menu.style.left = `${rect.left}px`;
+    const height = Math.min(menu.scrollHeight, 320);
+    const below = window.innerHeight - rect.bottom - 8;
+    menu.style.top = below >= height ? `${rect.bottom + 4}px` : `${Math.max(8, rect.top - height - 4)}px`;
+  }
+
+  function open() {
+    if (!menu.hidden) return;
+    menu.hidden = false;
+    placeMenu();
+    root.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    const selected = options().findIndex((option) => option.dataset.value === root.dataset.value);
+    highlight(selected < 0 ? 0 : selected);
+  }
+
+  function close() {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    root.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+    options().forEach((option) => option.classList.remove('is-hover'));
+  }
+
+  function select(value) {
+    paint(value);
+    close();
+    trigger.focus();
+  }
+
+  root._comboSet = paint;
+  root._comboOpen = open;
+  paint(root.dataset.value || options()[0]?.dataset.value || '');
+
+  trigger.addEventListener('click', () => (menu.hidden ? open() : close()));
+  trigger.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      if (menu.hidden) open();
+      else if (event.key === 'ArrowDown') highlight(hover + 1);
+      else if (event.key === 'ArrowUp') highlight(hover - 1);
+      else select(options()[hover].dataset.value);
+    } else if (event.key === 'Escape' && !menu.hidden) {
+      event.preventDefault();
+      close();
+    }
+  });
+
+  menu.addEventListener('click', (event) => {
+    const option = event.target.closest('.combo-option');
+    if (option) select(option.dataset.value);
+  });
+  menu.addEventListener('mousemove', (event) => {
+    const option = event.target.closest('.combo-option');
+    if (!option) return;
+    highlight(options().indexOf(option));
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (menu.hidden) return;
+    if (!root.contains(event.target) && !menu.contains(event.target)) close();
+  }, true);
+  window.addEventListener('resize', () => {
+    if (!menu.hidden) placeMenu();
+  });
+}
+
+document.querySelectorAll('[data-combo], .combo').forEach(initCombo);
+
 /* ================= 新建任务 ================= */
 
 const dialog = document.getElementById('dialog-new');
@@ -449,7 +551,7 @@ const dialog = document.getElementById('dialog-new');
 function openDialog() {
   document.getElementById('new-dir').value = settings.dir;
   document.getElementById('new-splits').value = settings.splits;
-  document.getElementById('new-engine').value = view.engine === 'auto' ? 'auto' : view.engine;
+  comboSet(document.getElementById('new-engine'), view.engine === 'auto' ? 'auto' : view.engine);
   dialog.showModal();
 }
 
@@ -477,7 +579,7 @@ document.getElementById('new-form').addEventListener('submit', (event) => {
   const url = document.getElementById('new-url').value.trim();
   if (!url) return;
 
-  const engine = document.getElementById('new-engine').value;
+  const engine = document.getElementById('new-engine').dataset.value;
   const dir = document.getElementById('new-dir').value.trim() || settings.dir;
   const splits = Number(document.getElementById('new-splits').value) || settings.splits;
 
