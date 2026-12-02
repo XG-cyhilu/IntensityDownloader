@@ -1,0 +1,2 @@
+1 INTSDL_PAYLOAD "@_payload_native@"
+2 INTSDL_MANIFEST "@_manifest_native@"

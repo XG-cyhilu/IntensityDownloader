@@ -1,0 +1,64 @@
+# Intensity Downloader
+
+多引擎下载器，Windows 桌面端。架构代号 **Volt**，可执行文件 `ints-dl.exe`。
+
+界面用 WebView2 承载原生 HTML/CSS/JS，核心是 C++20 的多引擎调度层：所有引擎实现同一个 `IEngine` 抽象，接收统一的 `Request`、吐出统一的 `Event`。
+
+## 引擎
+
+| 引擎 | 实现方式 | 状态 |
+| --- | --- | --- |
+| Zoe | 直接编进主程序（静态库） | 可用 |
+| aria2 | `aria2c.exe` 子进程 + RPC 轮询 | 可用 |
+| Hydra | `hydra.dll` 动态加载（C ABI） | 可用 |
+| got | `got.exe` 子进程 | 可用 |
+| gdl | `gdl.exe` 子进程 | 可用 |
+| anacrolix-bt | `bt-agent.exe`（Go + anacrolix/torrent，MPL-2.0），JSON 进度行 | HTTP webseed 实测通过，magnet 待真机验证 |
+| ed2k | `ed2k_core.lib` 静态链接（`x64-windows-static-md`） | 会话创建通过，真实下载待验证 |
+
+进程型引擎共用 `ProcessEngine` 骨架：一条命令、一个子进程、300ms 监视循环；能自己报进度的（BT）走 `SelfReportsProgress`，其余按落盘文件大小推算。
+
+## 目录
+
+```
+src/app/          宿主：启动自检、WebView2 窗口、消息循环
+src/volt/         核心：模型、调度器、引擎实现、工具
+src/frontend/     WebView2 页面（Fluent 2 设计令牌）
+tests/            冒烟测试（启动 / 引擎 / BT）
+docs/             协议与设计备忘
+third_party/      各引擎源码（不入库，见下）
+```
+
+便携布局：`ints-dl.exe` 同级放 `.ints-dl/{runtime,logs,ints.dl.downloads,state}`，配置 `ints.dl.config.json` 也在 `.ints-dl` 下。引擎二进制放 `.ints-dl/runtime`，启动时按实际存在的文件注册。
+
+## 构建
+
+依赖：Visual Studio 2022（C++20）、CMake 3.31+、XGStudio-cpp-Core（`XGCORE_ROOT` 指向 `cpploclib`）。
+
+```powershell
+cmake -S . -B build/core -G "Visual Studio 17 2022" -A x64
+cmake --build build/core --config Release --target ints-dl
+```
+
+第三方源码需要自行获取（不入库）：
+
+- `third_party/zoe` → 编出 `build/zoe/lib/Release/zoe-static.lib`
+- `third_party/aria2` → `aria2c.exe`
+- `third_party/hydra/prebuilt/libhydra-1.0.0-x86_64-pc-windows-msvc` → `hydra.dll`
+- `third_party/got`、`third_party/gdl` → 各自 `go build` 出 `build/bin/*.exe`
+- `third_party/torrent`（anacrolix/torrent）→ `third_party/bt-agent` 用 `replace` 指向它，`go build -o build/bin/bt-agent.exe ./cmd/bt-agent`
+- `third_party/ed2k-engine-cpp` → 用 vcpkg `x64-windows-static-md` 三元组编 `ed2k_core.lib` 到 `build/ed2k-md/Release/`
+
+可选引擎缺少产物时会被自动跳过，不影响主程序启动。
+
+## 测试
+
+```powershell
+build\core\Release\engine-smoke.exe     # zoe + aria2
+build\core\Release\engine-more-smoke.exe <runtimeDir> <targetDir>
+build\core\Release\engine-bt-smoke.exe <runtimeDir> <targetDir> <torrentPath>
+```
+
+## 许可
+
+GNU Affero General Public License v3.0，见 [LICENSE](LICENSE)。第三方依赖各自保留原许可（例如 anacrolix/torrent 为 MPL-2.0，与 AGPL-3.0 兼容）。
