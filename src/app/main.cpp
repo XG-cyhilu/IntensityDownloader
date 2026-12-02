@@ -6,12 +6,17 @@
 
 #include <dwmapi.h>
 #include <objbase.h>
+#include <shellapi.h>
+#include <cstdlib>
+#include <mutex>
 #include <string>
+#include <vector>
 
 #include "app/boot.h"
 #include "app/webview_host.h"
 #include "volt/dispatch/dispatcher.h"
 #include "volt/engines/registry.h"
+#include "volt/util/io.h"
 #include "xgfs/xgfs.h"
 
 #pragma comment(lib, "dwmapi.lib")
@@ -45,7 +50,113 @@ void PhaseLog(const char* tag) {
 }
 
 
-bool g_backdropSupported = false;
+int g_backdropSupported = false;
+
+/* ---- 引擎事件 → UI 线程的消息队列 ---- */
+
+constexpr UINT kUiDispatchMessage = WM_APP + 1;
+
+std::mutex g_outMutex;
+std::vector<std::string> g_outQueue;
+HWND g_uiHwnd = nullptr;
+
+void QueueToUi(const std::string& json) {
+    {
+        std::lock_guard<std::mutex> lock(g_outMutex);
+        g_outQueue.push_back(json);
+    }
+    if (g_uiHwnd) ::PostMessageW(g_uiHwnd, kUiDispatchMessage, 0, 0);
+}
+
+/* ---- 极简 JSON 取值（消息体是我们自己前后端约定的小对象） ---- */
+
+std::string JsonEscape(const std::string& text) {
+    std::string out;
+    out.reserve(text.size() + 8);
+    for (const char ch : text) {
+        switch (ch) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default:
+                if (static_cast<unsigned char>(ch) < 0x20) out += ' ';
+                else out += ch;
+        }
+    }
+    return out;
+}
+
+std::string JsonString(const std::string& json, const std::string& key,
+                       const std::string& fallback = "") {
+    const std::string pattern = "\"" + key + "\":\"";
+    const size_t pos = json.find(pattern);
+    if (pos == std::string::npos) return fallback;
+    size_t start = pos + pattern.size();
+    std::string out;
+    for (size_t i = start; i < json.size(); ++i) {
+        const char ch = json[i];
+        if (ch == '\\' && i + 1 < json.size()) {
+            const char next = json[++i];
+            if (next == 'n') out += '\n';
+            else if (next == 'r') out += '\r';
+            else if (next == 't') out += '\t';
+            else out += next;
+            continue;
+        }
+        if (ch == '"') break;
+        out += ch;
+    }
+    return out;
+}
+
+std::int64_t JsonNumber(const std::string& json, const std::string& key, std::int64_t fallback = 0) {
+    const std::string pattern = "\"" + key + "\":";
+    const size_t pos = json.find(pattern);
+    if (pos == std::string::npos) return fallback;
+    const size_t start = pos + pattern.size();
+    const size_t end = json.find_first_of(",}", start);
+    if (end == std::string::npos) return fallback;
+    return std::strtoll(json.substr(start, end - start).c_str(), nullptr, 10);
+}
+
+std::string EngineLabel(volt::EngineId id) {
+    switch (id) {
+        case volt::EngineId::Zoe: return "zoe";
+        case volt::EngineId::Hydra: return "hydra";
+        case volt::EngineId::Aria2: return "aria2";
+        case volt::EngineId::Got: return "got";
+        case volt::EngineId::Gdl: return "gdl";
+        case volt::EngineId::GoBt: return "gobt";
+        case volt::EngineId::Ed2k: return "ed2k";
+        default: return "auto";
+    }
+}
+
+bool ParseEngine(const std::string& name, volt::EngineId& out, bool& autoPick) {
+    autoPick = name.empty() || name == "auto";
+    if (autoPick) { out = volt::EngineId::Zoe; return true; }
+    if (name == "zoe") out = volt::EngineId::Zoe;
+    else if (name == "aria2") out = volt::EngineId::Aria2;
+    else if (name == "hydra") out = volt::EngineId::Hydra;
+    else if (name == "got") out = volt::EngineId::Got;
+    else if (name == "gdl") out = volt::EngineId::Gdl;
+    else if (name == "gobt" || name == "bt") out = volt::EngineId::GoBt;
+    else if (name == "ed2k") out = volt::EngineId::Ed2k;
+    else return false;
+    return true;
+}
+
+// 前端给的目录可能是相对路径，统一落到 exe 目录下；空则用默认下载目录。
+std::wstring ResolveTargetDir(const ints::app::BootResult& boot, const std::string& dir) {
+    if (dir.empty()) return boot.downloadsDir;
+    const std::wstring wide = volt::util::Widen(dir);
+    if (wide.size() >= 2 && wide[1] == L':') return wide;
+    if (!wide.empty() && (wide[0] == L'\\' || wide[0] == L'/')) return wide;
+    return volt::util::JoinPath(boot.paths.exeDir, wide);
+}
+
 
 bool IsWindowsEleven() {
     using RtlGetVersionFn = LONG(WINAPI*)(PRTL_OSVERSIONINFOW);
@@ -281,6 +392,17 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) 
         case WM_DESTROY:
             ::PostQuitMessage(0);
             return 0;
+        case kUiDispatchMessage: {
+            std::vector<std::string> pending;
+            {
+                std::lock_guard<std::mutex> lock(g_outMutex);
+                pending.swap(g_outQueue);
+            }
+            if (g_host) {
+                for (const auto& json : pending) g_host->PostJson(json);
+            }
+            return 0;
+        }
         default:
             break;
     }
@@ -341,19 +463,95 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
 
     ints::app::WebViewHost host;
     g_host = &host;
+    g_uiHwnd = hwnd;
 
-    host.SetMessageHandler([&host, hwnd](const std::string& json) {
-        if (json.find("\"ui.ready\"") != std::string::npos) {
+    /* 引擎事件统一回到 UI 线程再发给 WebView */
+    dispatcher.SetEventSink([](const std::string& key, const volt::EventPayload& payload) {
+        std::string json = "{\"type\":\"task.update\",\"id\":\"" + JsonEscape(key) +
+                           "\",\"state\":" + std::to_string(static_cast<int>(payload.state)) +
+                           ",\"done\":" + std::to_string(payload.done) +
+                           ",\"total\":" + std::to_string(payload.total) +
+                           ",\"speed\":" + std::to_string(payload.speed) +
+                           ",\"connections\":" + std::to_string(payload.connections) +
+                           ",\"peers\":" + std::to_string(payload.peers);
+        if (!payload.message.empty()) json += ",\"message\":\"" + JsonEscape(payload.message) + "\"";
+        json += "}";
+        QueueToUi(json);
+    });
+
+    auto submitTask = [&](const std::string& id, const std::string& source, const std::string& name,
+                          const std::string& engineName, const std::string& dir, int splits) -> bool {
+        if (source.empty()) {
+            host.PostJson("{\"type\":\"task.error\",\"id\":\"" + JsonEscape(id) +
+                          "\",\"message\":\"链接为空\"}");
+            return false;
+        }
+
+        volt::EngineId preferred = volt::EngineId::Zoe;
+        bool autoPick = true;
+        if (!ParseEngine(engineName, preferred, autoPick)) {
+            host.PostJson("{\"type\":\"task.error\",\"id\":\"" + JsonEscape(id) +
+                          "\",\"message\":\"未知引擎：" + JsonEscape(engineName) + "\"}");
+            return false;
+        }
+
+        volt::Request request;
+        request.id = id.empty() ? ("job-" + std::to_string(::GetTickCount64())) : id;
+        request.source = source;
+        request.filename = volt::util::Widen(name);
+        request.targetDir = ResolveTargetDir(boot, dir);
+        request.splits = splits;
+        request.connections = splits;
+        request.preferred = preferred;
+        request.autoPick = autoPick;
+
+        const volt::DispatchResult result = dispatcher.Submit(request);
+        if (!result.ok) {
+            PhaseLog(("task-add-fail " + result.message).c_str());
+            host.PostJson("{\"type\":\"task.error\",\"id\":\"" + JsonEscape(request.id) +
+                          "\",\"message\":\"" + JsonEscape(result.message) + "\"}");
+            return false;
+        }
+
+        PhaseLog(("task-add " + EngineLabel(result.engine)).c_str());
+        host.PostJson("{\"type\":\"task.queued\",\"id\":\"" + JsonEscape(request.id) +
+                      "\",\"engine\":\"" + EngineLabel(result.engine) + "\"}");
+        return true;
+    };
+
+    host.SetMessageHandler([&host, hwnd, &dispatcher, &boot, &submitTask](const std::string& json) {
+        const std::string type = JsonString(json, "type");
+
+        if (type == "ui.ready") {
             PhaseLog("ui-ready");
             PhaseLog(g_backdropSupported ? "mica-supported" : "mica-unsupported");
-            const std::string reply = g_backdropSupported
-                ? "{\"type\":\"host.hello\",\"mica\":true,\"runtime\":\"webview2\"}"
-                : "{\"type\":\"host.hello\",\"mica\":false,\"runtime\":\"webview2\"}";
+
+            std::string engines;
+            for (const auto id : dispatcher.Available()) {
+                if (!engines.empty()) engines += ",";
+                engines += "\"" + EngineLabel(id) + "\"";
+            }
+            const std::string downloads = JsonEscape(volt::util::Narrow(boot.downloadsDir));
+            const std::string reply =
+                std::string("{\"type\":\"host.hello\"") +
+                (g_backdropSupported ? ",\"mica\":true" : ",\"mica\":false") +
+                ",\"runtime\":\"webview2\""
+                ",\"downloads\":\"" + downloads + "\""
+                ",\"engines\":[" + engines + "]}";
             host.PostJson(reply);
+
+            /* 无头自测入口：INTSDL_SMOKE_URL 指向一个 URL 时自动提交一次，走与前端完全相同的路径 */
+            static bool smokeStarted = false;
+            wchar_t smoke[2048]{};
+            const DWORD smokeLen = ::GetEnvironmentVariableW(L"INTSDL_SMOKE_URL", smoke, 2047);
+            if (smokeLen > 0 && !smokeStarted) {
+                smokeStarted = true;
+                submitTask("smoke-1", volt::util::Narrow(smoke), "smoke-sample.bin", "aria2", "", 8);
+            }
             return;
         }
 
-        if (json.find("\"ui.shell\"") != std::string::npos) {
+        if (type == "ui.shell") {
             PhaseLog(json.c_str());
             const bool light = json.find("\"light\"") != std::string::npos;
 
@@ -369,6 +567,32 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
 
             PhaseLog("shell-solid");
             ::InvalidateRect(hwnd, nullptr, TRUE);
+            return;
+        }
+
+        if (type == "task.add") {
+            submitTask(JsonString(json, "id"), JsonString(json, "url"), JsonString(json, "name"),
+                       JsonString(json, "engine", "auto"), JsonString(json, "dir"),
+                       static_cast<int>(JsonNumber(json, "splits", 0)));
+            return;
+        }
+
+        if (type == "task.pause" || type == "task.resume" || type == "task.cancel") {
+            const std::string id = JsonString(json, "id");
+            bool ok = false;
+            if (type == "task.pause") ok = dispatcher.Pause(id);
+            else if (type == "task.resume") ok = dispatcher.Resume(id);
+            else ok = dispatcher.Cancel(id);
+
+            const std::string action = type.substr(5);
+            host.PostJson("{\"type\":\"task.op\",\"id\":\"" + JsonEscape(id) + "\",\"action\":\"" +
+                          action + "\",\"ok\":" + (ok ? "true" : "false") + "}");
+            return;
+        }
+
+        if (type == "shell.openDir" || type == "task.reveal") {
+            std::wstring dir = ResolveTargetDir(boot, JsonString(json, "dir"));
+            ::ShellExecuteW(nullptr, L"open", dir.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
             return;
         }
     });

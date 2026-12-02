@@ -32,45 +32,32 @@ function saveSettings() {
 
 /* ================= 任务模型 ================= */
 
+/* 任务全部来自宿主（Volt Dispatcher）的 task.update 事件，前端不再造数据。 */
+const tasks = [];
 let seq = 100;
 
-const tasks = [
-  {
-    id: 't1', name: 'Visual Studio Code 1.96 x64', engine: 'aria2',
-    dir: '.ints-dl\\ints.dl.downloads', total: 96_400_000, done: 71_300_000,
-    speed: 4_900_000, state: 'running', kind: 'EXE',
-  },
-  {
-    id: 't2', name: 'ubuntu-24.04.1-desktop-amd64.iso', engine: 'hydra',
-    dir: 'D:\\Images', total: 6_200_000_000, done: 2_145_000_000,
-    speed: 11_800_000, state: 'running', kind: 'ISO',
-  },
-  {
-    id: 't3', name: 'Blender 4.3 素材包.torrent', engine: 'gobt',
-    dir: '.ints-dl\\ints.dl.downloads', total: 1_820_000_000, done: 204_000_000,
-    speed: 2_600_000, state: 'running', kind: 'BT',
-  },
-  {
-    id: 't4', name: '纪录片.蓝色星球.S01E03.mkv', engine: 'zoe',
-    dir: 'D:\\Media', total: 1_450_000_000, done: 1_450_000_000,
-    speed: 0, state: 'done', kind: 'MKV',
-  },
-  {
-    id: 't5', name: 'dotnet-sdk-9.0.100-win-x64.zip', engine: 'gdl',
-    dir: '.ints-dl\\ints.dl.downloads', total: 212_000_000, done: 8_400_000,
-    speed: 0, state: 'failed', kind: 'ZIP', error: '403 Forbidden',
-  },
-  {
-    id: 't6', name: 'Linux.ISO.2024.ED2K', engine: 'ed2k',
-    dir: 'D:\\Images', total: 4_100_000_000, done: 0,
-    speed: 0, state: 'paused', kind: 'ED2K',
-  },
-  {
-    id: 't7', name: 'Vim 源码快照.tar.gz', engine: 'got',
-    dir: '.ints-dl\\ints.dl.downloads', total: 14_800_000, done: 14_800_000,
-    speed: 0, state: 'done', kind: 'TGZ',
-  },
-];
+const HOST_STATE = {
+  0: 'queued', 1: 'running', 2: 'running', 3: 'paused',
+  4: 'merging', 5: 'done', 6: 'failed', 7: 'canceled',
+};
+
+function applyHostUpdate(data) {
+  const task = tasks.find((item) => item.id === data.id);
+  if (!task) return;
+
+  const state = HOST_STATE[data.state];
+  if (state) task.state = state;
+  if (typeof data.done === 'number') task.done = data.done;
+  if (typeof data.total === 'number' && data.total > 0) task.total = data.total;
+  if (typeof data.speed === 'number') task.speed = data.speed;
+  if (data.engine) task.engine = data.engine;
+  if (data.message) task.error = data.message;
+  if (task.state === 'done') {
+    task.total = task.total || task.done;
+    task.speed = 0;
+  }
+  if (view.route === 'downloads') render();
+}
 
 /* ================= 视图状态 ================= */
 
@@ -129,6 +116,7 @@ function eta(task) {
 
 const stateText = {
   running: '下载中', paused: '已暂停', done: '已完成', failed: '失败', queued: '排队中',
+  merging: '校验中', canceled: '已取消',
 };
 
 /* ================= 渲染 ================= */
@@ -298,19 +286,14 @@ el.search.addEventListener('input', () => {
 
 document.getElementById('btn-pause-all').addEventListener('click', () => {
   tasks.forEach((task) => {
-    if (task.state === 'running' || task.state === 'queued') task.state = 'paused';
+    if (task.state === 'running' || task.state === 'queued') send({ type: 'task.pause', id: task.id });
   });
-  render();
 });
 
 document.getElementById('btn-resume-all').addEventListener('click', () => {
   tasks.forEach((task) => {
-    if (task.state === 'paused' || task.state === 'failed') {
-      task.state = 'running';
-      task.speed = task.speed || 900_000;
-    }
+    if (task.state === 'paused' || task.state === 'failed') send({ type: 'task.resume', id: task.id });
   });
-  render();
 });
 
 /* 单个任务操作 */
@@ -324,12 +307,10 @@ el.list.addEventListener('click', (event) => {
 
   if (button.dataset.act === 'pause') {
     if (task.state === 'paused') {
-      task.state = 'running';
-      task.speed = task.speed || 900_000;
+      send({ type: 'task.resume', id: task.id });
     } else if (task.state === 'running' || task.state === 'queued') {
-      task.state = 'paused';
+      send({ type: 'task.pause', id: task.id });
     }
-    render();
   }
 
   if (button.dataset.act === 'reveal') {
@@ -502,15 +483,16 @@ document.getElementById('new-form').addEventListener('submit', (event) => {
 
   seq += 1;
   const name = guessName(url);
+  const id = `job-${Date.now()}-${seq}`;
   tasks.unshift({
-    id: `t${seq}`,
+    id,
     name,
-    engine: engine === 'auto' ? 'aria2' : engine,
+    engine: engine === 'auto' ? 'auto' : engine,
     dir,
-    total: 48_000_000,
+    total: 0,
     done: 0,
-    speed: 1_800_000,
-    state: 'running',
+    speed: 0,
+    state: 'queued',
     kind: guessKind(name),
   });
 
@@ -522,8 +504,8 @@ document.getElementById('new-form').addEventListener('submit', (event) => {
     item.classList.toggle('is-active', item.dataset.filter === 'all');
   });
   render();
-  send({ type: 'task.add', url, engine, dir, splits });
-  toast('任务已加入队列');
+  send({ type: 'task.add', id, url, name, engine, dir, splits });
+  toast('任务已提交给引擎');
 });
 
 /* ================= 提示与桥接 ================= */
@@ -571,30 +553,49 @@ function send(message) {
 if (window.chrome && window.chrome.webview) {
   window.chrome.webview.addEventListener('message', (event) => {
     const data = event.data || {};
+
     if (data.type === 'host.hello') {
       document.getElementById('rail-status').textContent = 'WebView2 已连接';
+      if (data.downloads) settings.dir = data.downloads;
       applySettings();
+      return;
+    }
+
+    if (data.type === 'task.queued') {
+      const task = tasks.find((item) => item.id === data.id);
+      if (task) {
+        task.engine = data.engine || task.engine;
+        task.state = 'queued';
+        render();
+      }
+      return;
+    }
+
+    if (data.type === 'task.update') {
+      applyHostUpdate(data);
+      return;
+    }
+
+    if (data.type === 'task.op') {
+      if (!data.ok) toast('这个引擎不支持该操作');
+      return;
+    }
+
+    if (data.type === 'task.error') {
+      const task = tasks.find((item) => item.id === data.id);
+      if (task) {
+        task.state = 'failed';
+        task.error = data.message || '提交失败';
+        render();
+      }
+      toast(data.message || '提交失败');
+      return;
     }
   });
   send({ type: 'ui.ready' });
 }
 
-/* ================= 进度模拟 ================= */
-
-setInterval(() => {
-  let dirty = false;
-  tasks.forEach((task) => {
-    if (task.state !== 'running') return;
-    const step = Math.round(task.speed * 0.7);
-    task.done = Math.min(task.total, task.done + step);
-    if (task.done >= task.total) {
-      task.state = 'done';
-      task.speed = 0;
-    }
-    dirty = true;
-  });
-  if (dirty && view.route === 'downloads') render();
-}, 700);
+/* 进度完全由引擎事件驱动，这里不再模拟推进 */
 
 /* 系统主题变化 */
 window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
@@ -603,7 +604,6 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ()
 
 applySettings();
 render();
-send({ type: 'ui.ready' });
 
 if (location.hash === '#settings') {
   document.querySelector('.nav-item[data-view="settings"]').click();
