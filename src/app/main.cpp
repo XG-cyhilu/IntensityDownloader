@@ -476,6 +476,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
                            ",\"peers\":" + std::to_string(payload.peers);
         if (!payload.message.empty()) json += ",\"message\":\"" + JsonEscape(payload.message) + "\"";
         json += "}";
+        if (std::getenv("INTSDL_TRACE_EVENTS")) PhaseLog(("task-update " + json).c_str());
         QueueToUi(json);
     });
 

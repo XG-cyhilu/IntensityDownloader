@@ -45,7 +45,7 @@ cmake --build build/core --config Release --target ints-dl
 - `third_party/zoe` → 编出 `build/zoe/lib/Release/zoe-static.lib`
 - `third_party/aria2` → `aria2c.exe`
 - `third_party/hydra/prebuilt/libhydra-1.0.0-x86_64-pc-windows-msvc` → `hydra.dll`
-- `third_party/got`、`third_party/gdl` → 各自 `go build` 出 `build/bin/*.exe`
+- `third_party/got`、`third_party/gdl` → 各自 `go build` 出 `build/bin/*.exe`；got 需要先 `git apply patches/got-progress.patch`（stdout 输出机器可读进度，人会看进度条走 stderr）
 - `third_party/torrent`（anacrolix/torrent）→ `third_party/bt-agent` 用 `replace` 指向它，`go build -o build/bin/bt-agent.exe ./cmd/bt-agent`
 - `third_party/ed2k-engine-cpp` → 用 vcpkg `x64-windows-static-md` 三元组编 `ed2k_core.lib` 到 `build/ed2k-md/Release/`
 

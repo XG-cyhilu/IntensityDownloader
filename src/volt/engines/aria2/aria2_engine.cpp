@@ -466,6 +466,7 @@ void Aria2Engine::PollLoop() {
             EventPayload payload;
             std::string key;
             bool transition = false;
+            bool changed = false;
             {
                 std::lock_guard<std::mutex> lock(mutex_);
                 auto it = jobs_.find(target.first);
@@ -474,6 +475,10 @@ void Aria2Engine::PollLoop() {
                 Job& job = it->second;
                 const JobState previous = job.snap.state;
                 transition = previous != state;
+                const std::int64_t previousDone = job.snap.done;
+                const std::int64_t previousTotal = job.snap.total;
+                const std::int64_t previousSpeed = job.snap.speed;
+                const int previousConnections = job.snap.connections;
 
                 const xgcfg::Value* total = result.Find("totalLength");
                 const xgcfg::Value* done = result.Find("completedLength");
@@ -492,6 +497,10 @@ void Aria2Engine::PollLoop() {
                 payload.total = job.snap.total;
                 payload.speed = job.snap.speed;
                 payload.connections = job.snap.connections;
+                /* aria2 的 tellStatus 是轮询：状态不变但字节在涨，也得推 */
+                changed = transition || payload.done != previousDone ||
+                          payload.total != previousTotal || payload.speed != previousSpeed ||
+                          payload.connections != previousConnections;
 
                 if (state == JobState::Failed) {
                     const xgcfg::Value* message = result.Find("errorMessage");
@@ -499,7 +508,7 @@ void Aria2Engine::PollLoop() {
                 }
             }
 
-            if (transition) {
+            if (changed) {
                 EventSink sink;
                 {
                     std::lock_guard<std::mutex> lock(mutex_);

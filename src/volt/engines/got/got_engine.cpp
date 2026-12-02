@@ -3,6 +3,7 @@
 #include "volt/engines/got/got_engine.h"
 
 #include <algorithm>
+#include <cstdio>
 #include "volt/util/io.h"
 
 namespace volt::engines {
@@ -39,9 +40,19 @@ std::vector<std::wstring> GotEngine::BuildArgs(const Request& request, const std
 }
 
 void GotEngine::OnLine(const std::string& line, Job& job) {
-    // got 用 \r 刷进度：一行里可能塞着多段，取最后一段里有 "%" 的当消息
-    (void)job;
-    (void)line;
+    // got 自己报 "INTSDL <done> <total> <speed>"：它的文件是预分配的，
+    // 按磁盘大小推算会在第一秒就报满。
+    if (line.rfind("INTSDL ", 0) != 0) return;
+    std::int64_t done = 0;
+    std::int64_t total = 0;
+    std::int64_t speed = 0;
+    if (std::sscanf(line.c_str() + 7, "%lld %lld %lld", &done, &total, &speed) != 3) return;
+
+    JobSnapshot snapshot;
+    snapshot.done = done;
+    snapshot.total = total;
+    snapshot.speed = speed;
+    UpdateReported(job, snapshot);
 }
 
 JobState GotEngine::OnExit(Job& job, int exitCode) {

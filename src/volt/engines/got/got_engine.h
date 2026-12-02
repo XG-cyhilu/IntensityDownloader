@@ -18,6 +18,7 @@ protected:
                                         const std::wstring& name) const override;
     void OnLine(const std::string& line, Job& job) override;
     JobState OnExit(Job& job, int exitCode) override;
+    bool SelfReportsProgress() const override { return true; }
 
 private:
     std::wstring gotPath_;
