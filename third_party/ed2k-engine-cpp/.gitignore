@@ -1,0 +1,20 @@
+/build/
+/out/
+vcpkg_installed/
+*.user
+.cache/
+/Testing/
+
+# internal design docs (never pushed)
+docs/superpowers/
+
+# live-test / debug scratch (never tracked)
+.tmp_*
+/.tmp_live_amule_obfuscation/
+amule_*.cpp
+login.out
+server.met
+
+# stray build/test console redirects (session scratch, never tracked)
+*.log
+.ed2k-tool-data/

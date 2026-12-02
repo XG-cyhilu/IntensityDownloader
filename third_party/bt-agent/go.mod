@@ -90,4 +90,4 @@ require (
 	zombiezen.com/go/sqlite v0.13.1 // indirect
 )
 
-replace github.com/anacrolix/torrent => D:/XGstudio/IntensityDownloader/third_party/torrent
+replace github.com/anacrolix/torrent => ../torrent

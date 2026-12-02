@@ -26,7 +26,7 @@ src/volt/         核心：模型、调度器、引擎实现、工具
 src/frontend/     WebView2 页面（Fluent 2 设计令牌）
 tests/            冒烟测试（启动 / 引擎 / BT）
 docs/             协议与设计备忘
-third_party/      各引擎源码（不入库，见下）
+third_party/      第三方源码（已入库，许可见 third_party/NOTICE.md）
 ```
 
 便携布局：`ints-dl.exe` 同级放 `.ints-dl/{runtime,logs,ints.dl.downloads,state}`，配置 `ints.dl.config.json` 也在 `.ints-dl` 下。引擎二进制放 `.ints-dl/runtime`，启动时按实际存在的文件注册。
@@ -40,12 +40,12 @@ cmake -S . -B build/core -G "Visual Studio 17 2022" -A x64
 cmake --build build/core --config Release --target ints-dl
 ```
 
-第三方源码需要自行获取（不入库）：
+第三方源码随仓库提供（各自保留原许可证，清单见 `third_party/NOTICE.md`），只需编出二进制：
 
 - `third_party/zoe` → 编出 `build/zoe/lib/Release/zoe-static.lib`
 - `third_party/aria2` → `aria2c.exe`
 - `third_party/hydra/prebuilt/libhydra-1.0.0-x86_64-pc-windows-msvc` → `hydra.dll`
-- `third_party/got`、`third_party/gdl` → 各自 `go build` 出 `build/bin/*.exe`；got 需要先 `git apply patches/got-progress.patch`（stdout 输出机器可读进度，人会看进度条走 stderr）
+- `third_party/got`、`third_party/gdl` → 各自 `go build` 出 `build/bin/*.exe`；got 的 `cmd/got/main.go` 已带进度补丁（stdout 输出机器可读进度，人看的进度条走 stderr）
 - `third_party/torrent`（anacrolix/torrent）→ `third_party/bt-agent` 用 `replace` 指向它，`go build -o build/bin/bt-agent.exe ./cmd/bt-agent`
 - `third_party/ed2k-engine-cpp` → 用 vcpkg `x64-windows-static-md` 三元组编 `ed2k_core.lib` 到 `build/ed2k-md/Release/`
 

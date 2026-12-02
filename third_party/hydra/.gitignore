@@ -1,0 +1,35 @@
+/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+.idea/
+.vscode/
+# transfer sidecars and downloaded test payloads
+*.hydra
+/bench-out/
+.SRCINFO
+/.flatpak-builder
+
+
+/plugins/*/target/
+/examples/plugins/*/target/
+/plugins/*/plugin.wasm
+/examples/plugins/*/plugin.wasm
+
+/plugins/*/*.hyaplugin
+
+/plugins/sdk/**/target/
+/plugins/sdk/**/*.wasm
+/plugins/sdk/**/__pycache__/
+**/__pycache__/*
+
+# Generated copies for crates.io packaging.
+/crates/hydra-plugin/product-version.txt
+/crates/hydra-plugin-cli/assets/
+
+# Publisher private keys must stay outside version control.
+*.key
+
+/plugins/bundled/
+
+/scripts/plugins/__pycache__/

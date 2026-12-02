@@ -1,0 +1,21 @@
+{
+  "name": "ed2kengine",
+  "version": "2.11.1",
+  "builtin-baseline": "cd61e1e26a038e82d6550a3ebbe0fbbfe7da78e3",
+  "dependencies": [
+    "zlib",
+    "openssl",
+    "spdlog",
+    "tl-expected",
+    "boost-asio"
+  ],
+  "default-features": [ "tests" ],
+  "features": {
+    "tests": {
+      "description": "Build unit tests",
+      "dependencies": [
+        { "name": "gtest", "version>=": "1.14.0" }
+      ]
+    }
+  }
+}

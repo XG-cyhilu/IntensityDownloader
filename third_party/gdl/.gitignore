@@ -1,0 +1,62 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Test binary, built with `go test -c`
+*.test
+...gdl.json
+/gdl
+*.pdf
+
+# Output of the go coverage tool
+*.out
+coverage.txt
+coverage.html
+coverage*
+*.txt
+*.prof
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# IDE specific files
+.idea/
+*.swp
+*.swo
+*~
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Project specific
+build/
+*.log
+*.download
+*.tmp
+testdata/downloads/
+release_notes.md
+
+# Environment variables
+.env
+.env.local
+
+# AI and development environment files
+.claude/                       # Local Claude Code configuration
+.serena
+.mcp.json
+claudedocs/                    # Claude Code documentation and analysis
+benchmark_test/                # Benchmark analysis results
+benchmark_analysis.md          # Benchmark analysis summary
+claude-commands.yml            # Claude Code commands file
+Dockerfile.arm64test           # ARM64 test Dockerfile
+examples/library_api/library_api
+tmp/

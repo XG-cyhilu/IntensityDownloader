@@ -1,0 +1,181 @@
+name: build
+
+# R0-2/R0-3 CI. Matrix build (Windows MSVC + Ubuntu GCC + macOS Clang) via vcpkg manifest mode.
+#
+# macOS pins CMAKE_OSX_DEPLOYMENT_TARGET=11.0 to match downstream GDownload:
+# libc++ availability checks only fire with an old deployment target, which is
+# how std::format / std::chrono::clock_cast incompatibilities stay caught here
+# instead of surfacing in downstream release builds.
+# Live tests skip by default (no ED2K_LIVE) — they need a real eMule server (R0-1).
+#
+# vcpkg: a fresh full clone is pinned to the vcpkg.json builtin-baseline commit
+# (cached across runs by baseline). This sidesteps runner-image vcpkg state
+# (local port modifications on Linux, version drift on Windows). vcpkg manifest
+# versioning requires a *full* (non-shallow) clone at >= the baseline commit so
+# the version database has every entry the baseline references.
+#
+# Windows pins to windows-2022 (VS 2022) to match the `default` preset's
+# "Visual Studio 17 2022" generator; windows-latest now ships VS 18 (2025).
+# Compiled deps are cached via the x-gha binary source (GitHub Actions cache).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+
+jobs:
+  build:
+    name: ${{ matrix.os }} (${{ matrix.preset }})
+    runs-on: ${{ matrix.os }}
+    # Without this, GitHub's 6h default applies: on v2.8.0 both ubuntu jobs burned
+    # the full six hours on one hung test before the runner killed them. The slowest
+    # healthy job so far is windows-2022 (default) at ~23m with a warm vcpkg binary
+    # cache; a cold cache adds the openssl/boost build on top, so 60m is roughly
+    # 2.5x the worst observed healthy run and still cuts a runaway job to 1/6th.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            preset: default
+            binary_dir: build/default
+            configuration: Debug
+            install_dir: build/stage-default
+            dependency_dir: build/default/vcpkg_installed/x64-windows
+            consumer_dir: build/consumer-default
+            consumer_configure_args: ""
+            consumer_exe: build/consumer-default/Debug/ed2k_consumer.exe
+          - os: windows-2022
+            preset: default-release
+            binary_dir: build/default-release
+            configuration: Release
+            install_dir: build/stage-default-release
+            dependency_dir: build/default-release/vcpkg_installed/x64-windows
+            consumer_dir: build/consumer-default-release
+            consumer_configure_args: ""
+            consumer_exe: build/consumer-default-release/Release/ed2k_consumer.exe
+          - os: ubuntu-latest
+            preset: linux
+            binary_dir: build/linux
+            configuration: Debug
+            install_dir: build/stage-linux
+            dependency_dir: build/linux/vcpkg_installed/x64-linux
+            consumer_dir: build/consumer-linux
+            consumer_configure_args: -DCMAKE_BUILD_TYPE=Debug
+            consumer_exe: build/consumer-linux/ed2k_consumer
+          - os: ubuntu-latest
+            preset: linux-release
+            binary_dir: build/linux-release
+            configuration: Release
+            install_dir: build/stage-linux-release
+            dependency_dir: build/linux-release/vcpkg_installed/x64-linux
+            consumer_dir: build/consumer-linux-release
+            consumer_configure_args: -DCMAKE_BUILD_TYPE=Release
+            consumer_exe: build/consumer-linux-release/ed2k_consumer
+          - os: macos-latest
+            preset: macos-release
+            binary_dir: build/macos-release
+            configuration: Release
+            install_dir: build/stage-macos-release
+            dependency_dir: build/macos-release/vcpkg_installed/arm64-osx
+            consumer_dir: build/consumer-macos-release
+            consumer_configure_args: -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+            consumer_exe: build/consumer-macos-release/ed2k_consumer
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export GitHub Actions cache credentials
+        uses: actions/github-script@v7
+        with:
+          script: |
+            core.exportVariable('ACTIONS_CACHE_URL', process.env.ACTIONS_CACHE_URL || '');
+            core.exportVariable('ACTIONS_RUNTIME_TOKEN', process.env.ACTIONS_RUNTIME_TOKEN || '');
+
+      - name: Read vcpkg baseline
+        id: baseline
+        shell: bash
+        run: |
+          BASELINE=$(grep builtin-baseline vcpkg.json | head -1 | sed 's/.*"\([0-9a-f]\{40\}\)".*/\1/')
+          echo "commit=$BASELINE" >> "$GITHUB_OUTPUT"
+          echo "Baseline commit: $BASELINE"
+
+      - name: Cache vcpkg clone
+        id: cache-vcpkg
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg
+          key: vcpkg-${{ steps.baseline.outputs.commit }}
+
+      - name: Set up vcpkg (full clone at baseline commit)
+        shell: bash
+        run: |
+          set -e
+          VCPKG_DIR="$RUNNER_TEMP/vcpkg"
+          if [ ! -d "$VCPKG_DIR/.git" ]; then
+            git clone https://github.com/microsoft/vcpkg.git "$VCPKG_DIR"
+          fi
+          # Pin to the exact baseline commit (full history present → version
+          # database matches vcpkg.json). Force discards any restored-tree drift.
+          git -C "$VCPKG_DIR" fetch --tags origin
+          git -C "$VCPKG_DIR" checkout -f "${{ steps.baseline.outputs.commit }}"
+          "$VCPKG_DIR/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$VCPKG_DIR" >> "$GITHUB_ENV"
+          "$VCPKG_DIR/vcpkg" --version
+
+      - name: Install Ninja (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      # --timeout is mandatory here, not a nicety. The project calls enable_testing()
+      # without include(CTest), so no DartConfiguration.tcl is generated and ctest
+      # applies NO per-test timeout at all -- a single hung case runs until the job's
+      # wall clock runs out. That is exactly what happened on the v2.8.0 Linux jobs:
+      # the log's last line is "Start 517: Download.TransientDropThenReconnectCompletes"
+      # and the next entry, 5h52m later, is the runner killing the orphaned ctest.
+      #
+      # Value: gtest_discover_tests makes every TEST() its own ctest test (~700-723
+      # depending on platform). The slowest healthy case measured locally is
+      # Session.PauseResumeCancelRemovesFiles at 19.3s, next is
+      # CliSessionDownload.PauseAtAndResumeAfterCompleteTheDownload at 9.7s -- and
+      # both are bounded by iteration-counted polling loops (600 x 20ms etc.), so a
+      # slow runner cannot stretch them much past ~30s. No case waits out a production
+      # anti-ban cycle either: every test touching the 600s peer_reask_interval
+      # compresses it (SessionConfig::peer_reask_interval = 200ms in session_test.cpp,
+      # --peer-reask-ms:300 in cli_smoke_test.cpp, short intervals passed to
+      # MultiSourceDownload::run in download_test.cpp). 120s is ~6x the slowest healthy
+      # case and ~4x its structural upper bound.
+      #
+      # No -j on purpose: several cases assert on timing (reask cadence, keep-alive
+      # intervals, connection budgets) and get flaky when they compete for the same
+      # 4-core runner. Serial costs ~5 minutes and buys deterministic timings.
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }} --timeout 120
+
+      - name: Install
+        run: cmake --install ${{ matrix.binary_dir }} --config ${{ matrix.configuration }} --prefix "${{ github.workspace }}/${{ matrix.install_dir }}"
+
+      - name: Configure consumer
+        run: cmake -S tests/consumer -B ${{ matrix.consumer_dir }} -DCMAKE_PREFIX_PATH="${{ github.workspace }}/${{ matrix.install_dir }};${{ github.workspace }}/${{ matrix.dependency_dir }}" -DCMAKE_TOOLCHAIN_FILE="${{ runner.temp }}/vcpkg/scripts/buildsystems/vcpkg.cmake" ${{ matrix.consumer_configure_args }}
+
+      - name: Build consumer
+        run: cmake --build ${{ matrix.consumer_dir }} --config ${{ matrix.configuration }}
+
+      - name: Run consumer
+        shell: bash
+        run: ${{ matrix.consumer_exe }}

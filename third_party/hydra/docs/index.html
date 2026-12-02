@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Javad Rajabzadeh">
+  <meta name="theme-color" content="#09090b">
+  <title>Hydra Download Manager (HDM) – Free Open-Source Download Manager</title>
+  <meta name="description"
+    content="Hydra Download Manager (HDM) is a free, open-source download manager and accelerator for Windows, macOS and Linux: multi-connection speed, browser extensions, CLI.">
+  <link rel="canonical" href="https://hydra.javad.dev/">
+  <link rel="icon" type="image/png" href="logo-64.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta property="og:title" content="Hydra Download Manager (HDM) – Free Open-Source Download Manager">
+  <meta property="og:description"
+    content="Hydra Download Manager (HDM) is a free, open-source download manager and accelerator for Windows, macOS and Linux: multi-connection speed, browser extensions, CLI.">
+  <meta property="og:image" content="https://hydra.javad.dev/img/screenshot.jpg">
+  <meta property="og:url" content="https://hydra.javad.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Hydra Download Manager">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hydra Download Manager (HDM) – Free Open-Source Download Manager">
+  <meta name="twitter:description"
+    content="Hydra Download Manager (HDM) is a free, open-source download manager and accelerator for Windows, macOS and Linux: multi-connection speed, browser extensions, CLI.">
+  <meta name="twitter:image" content="https://hydra.javad.dev/img/screenshot.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hydra.javad.dev/#software",
+      "name": "Hydra Download Manager",
+      "alternateName": [
+        "HDM",
+        "Hydra",
+        "Hydra Download Manager (HDM)",
+        "libhydra"
+      ],
+      "description": "Hydra Download Manager (HDM) is a free, open-source download manager and download accelerator for Windows, macOS and Linux. It splits every file across parallel connections and multiple mirror sources, reclaims byte ranges from stalling peers, and resumes interrupted downloads. The same engine ships as libhydra, an embeddable C ABI library.",
+      "url": "https://hydra.javad.dev/",
+      "downloadUrl": "https://github.com/ja7ad/hydra/releases/latest",
+      "installUrl": "https://hydra.javad.dev/#download",
+      "softwareVersion": "1.2.0",
+      "datePublished": "2026-10-25",
+      "releaseNotes": "https://hydra.javad.dev/changelog.html",
+      "operatingSystem": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Download Manager",
+      "keywords": "download manager, HDM, Hydra Download Manager, open source download manager, download accelerator, free download manager, IDM alternative",
+      "license": "https://github.com/ja7ad/hydra/blob/main/LICENSING.md",
+      "isAccessibleForFree": true,
+      "programmingLanguage": [
+        "Rust",
+        "C"
+      ],
+      "image": "https://hydra.javad.dev/img/screenshot.jpg",
+      "screenshot": [
+        "https://hydra.javad.dev/img/screenshot.jpg",
+        "https://hydra.javad.dev/img/screenshot2.jpg",
+        "https://hydra.javad.dev/img/screenshot3.jpg",
+        "https://hydra.javad.dev/img/screenshot4.jpg",
+        "https://hydra.javad.dev/img/screenshot5.jpg",
+        "https://hydra.javad.dev/img/screenshot6.jpg",
+        "https://hydra.javad.dev/img/screenshot7.jpg",
+        "https://hydra.javad.dev/img/screenshot8.jpg",
+        "https://hydra.javad.dev/img/screenshot9.jpg",
+        "https://hydra.javad.dev/img/screenshot10.jpg"
+      ],
+      "featureList": [
+        "Adaptive concurrency across multiple mirrors and parallel HTTP/S/FTP streams",
+        "Dynamic range stealing from lagging connections",
+        "Sub-timeout stall prediction using statistical CUSUM estimators",
+        "End-to-end integrity with per-chunk checksums and Reed-Solomon erasure coding",
+        "Stable C ABI (libhydra) for embedding into other applications",
+        "Android and iOS mobile packaging",
+        "Language bindings for C, C++, Python, Swift, Go, Kotlin, Dart, C# and Zig",
+        "Durable persistence and resume across process restarts",
+        "Browser extension integration for Chrome, Edge, Firefox and Safari",
+        "Download queues with scheduled start and stop times",
+        "Clipboard watching with per-site exceptions",
+        "Bandwidth speed limits and per-server connection caps",
+        "HTTP CONNECT and SOCKS5 proxy support"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://hydra.javad.dev/#author"
+      },
+      "publisher": {
+        "@id": "https://hydra.javad.dev/#author"
+      },
+      "maintainer": {
+        "@id": "https://hydra.javad.dev/#author"
+      },
+      "codeRepository": "https://github.com/ja7ad/hydra",
+      "sameAs": [
+        "https://github.com/ja7ad/hydra",
+        "https://sourceforge.net/projects/hydra-download-manager/",
+        "https://addons.mozilla.org/en-US/firefox/addon/hdm-integration/",
+        "https://saascity.io/live/hydra-download-manager"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hydra.javad.dev/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Hydra Download Manager (HDM)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hydra Download Manager, or HDM, is a free, open-source download manager and download accelerator for Windows, macOS and Linux. It splits each file across parallel connections and mirror sources, hands byte ranges from slow connections to faster ones, and resumes interrupted downloads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Hydra Download Manager free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. HDM is free and open source. The desktop app and CLI are licensed GPL-3.0-or-later and the core libraries are MIT / Apache-2.0. There is no paid tier, and the app contains no advertising, analytics or telemetry code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is HDM different from other download managers like IDM, FDM or JDownloader?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HDM is an open-source alternative built around a download engine rather than around a window. The engine predicts stalling connections before their timeout fires and reassigns their remaining byte ranges, and the same engine powers the desktop app, the command line and the embeddable libhydra library. In our test of 1 GB over a 100 ms path, hydra reached 414 MB/s with 8 connections against 298 MB/s for aria2c, using 6.9 MiB of memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platforms does the download manager support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The desktop download manager runs on Windows 10 and 11, macOS 11 or later, and Linux, on both x64 and Arm64. Linux packages are available as .deb, .rpm, an Ubuntu PPA, Fedora COPR and the Arch AUR. The libhydra engine can also be embedded in Android and iOS apps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HDM work with my browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Official extensions for Chrome, Edge, Firefox and Safari hand downloads to the Hydra app running on your own computer. Nothing is sent to a remote server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Hydra Download Manager from the terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. HDM ships a scriptable command-line download manager that accepts common wget and curl flags, plus a full-screen interactive queue manager for servers, containers and terminal users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can HDM download videos and streams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The desktop app can capture HLS / M3U8 video streams and record live streams, and plugins add YouTube and torrent downloads."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://hydra.javad.dev/#author",
+      "name": "Javad Rajabzadeh",
+      "alternateName": "ja7ad",
+      "url": "https://javad.dev/",
+      "sameAs": [
+        "https://github.com/ja7ad",
+        "https://sourceforge.net/u/ja7ad/profile/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hydra.javad.dev/#website",
+      "url": "https://hydra.javad.dev/",
+      "name": "Hydra Download Manager",
+      "alternateName": "HDM",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://hydra.javad.dev/#author"
+      },
+      "about": {
+        "@id": "https://hydra.javad.dev/#software"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://hydra.javad.dev/#webpage",
+      "url": "https://hydra.javad.dev/",
+      "name": "Hydra Download Manager (HDM)",
+      "description": "Free open-source download manager and accelerator for Windows, macOS and Linux.",
+      "isPartOf": {
+        "@id": "https://hydra.javad.dev/#website"
+      },
+      "about": {
+        "@id": "https://hydra.javad.dev/#software"
+      },
+      "inLanguage": "en",
+      "primaryImageOfPage": "https://hydra.javad.dev/img/screenshot.jpg"
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+    :root {
+      --bg: #09090b;
+      --text: #fafafa;
+      --dim: #a1a1aa;
+      --faint: #71717a;
+      --glass: #0e0e11;
+      --glass-strong: rgba(9, 9, 11, 0.86);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --h1: #2dd4d4;
+      --h2: #2dd4d4;
+      --h3: #2dd4d4;
+      --h4: #2dd4d4;
+      --h5: #2dd4d4;
+      --spectrum: linear-gradient(100deg, #2dd4d4, #2596e8);
+      --accent: var(--h1);
+      --radius: 18px;
+      --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--bg); }
+
+    body {
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    code { font-family: var(--font-mono); font-size: 0.88em; color: var(--h1); }
+    :focus-visible { outline: 2px solid var(--h1); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: var(--h3); color: #fff; }
+
+    /* Live background: a WebGL colour field, with a CSS stand-in when WebGL is unavailable */
+    #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+    .no-gl body::before {
+      content: ""; position: fixed; inset: -20%; z-index: -2;
+      background:
+        radial-gradient(40% 40% at 20% 25%, rgba(46, 240, 208, 0.34), transparent 70%),
+        radial-gradient(45% 45% at 80% 20%, rgba(91, 140, 255, 0.36), transparent 70%),
+        radial-gradient(45% 45% at 70% 80%, rgba(199, 125, 255, 0.32), transparent 70%),
+        radial-gradient(40% 40% at 20% 85%, rgba(255, 122, 168, 0.26), transparent 70%);
+      animation: drift 26s ease-in-out infinite alternate;
+    }
+    @keyframes drift { to { transform: rotate(18deg) scale(1.15); } }
+
+    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    .grad { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Nav: a floating glass capsule */
+    .nav { position: sticky; top: 14px; z-index: 50; padding: 0 14px; }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1120px; height: 58px; padding: 0 10px 0 20px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .nav.scrolled .nav-inner { background: var(--glass-strong); border-color: var(--line-strong); }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 2px; font-size: 14px; color: var(--dim); }
+    .nav-links a { padding: 7px 11px; border-radius: 999px; transition: color 0.15s, background 0.15s; }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+    .nav-gh svg { width: 18px; height: 18px; display: block; }
+    .nav-links a.nav-cta { margin-left: 8px; padding: 9px 18px; background: var(--text); color: var(--bg); font-weight: 600; }
+    .nav-links a.nav-cta:hover { background: var(--h1); color: var(--bg); }
+    .nav-toggle { display: none; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.08); }
+    .nav-toggle svg { width: 20px; height: 20px; }
+
+    /* Buttons */
+    .btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      height: 54px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 16px; white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.3s, background 0.2s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary::before {
+      content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit;
+      background: conic-gradient(from var(--ang), var(--h1), var(--h2), var(--h3), var(--h4), var(--h5), var(--h1));
+      filter: blur(14px); opacity: 0.75; animation: spin 6s linear infinite; transition: opacity 0.3s, inset 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover::before { opacity: 1; inset: -7px; }
+    .btn-ghost { border: 1px solid var(--line-strong); background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+    @keyframes spin { to { --ang: 360deg; } }
+
+    /* Hero */
+    .hero { position: relative; margin-top: -72px; padding: 190px 0 0; }
+    #flow { position: absolute; top: 0; left: 0; width: 100%; height: min(100%, 125vh); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); pointer-events: none; z-index: -1; }
+    .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .h1-name {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 16px;
+      border: 1px solid var(--line-strong); border-radius: 999px; background: var(--glass);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; line-height: 1.5; color: var(--dim);
+    }
+    .h1-name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--h1); box-shadow: 0 0 12px var(--h1); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.35; } }
+
+    .hero h1 {
+      display: flex; flex-direction: column; align-items: center;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(52px, 10.4vw, 168px); line-height: 0.88; letter-spacing: -0.055em;
+    }
+    .hero h1 .h1-name { margin-bottom: 36px; }
+    .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+    .hero h1 .line > span { display: inline-block; }
+    .js .hero h1 .line > span { transform: translateY(110%); animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .js .hero h1 .line:nth-of-type(3) > span { animation-delay: 0.12s; }
+    @keyframes rise { to { transform: none; } }
+    .hero h1 .grad { background-size: 200% 100%; animation: sheen 9s ease-in-out infinite alternate; }
+    .js .hero h1 .line > span.grad { animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards, sheen 9s ease-in-out infinite alternate; }
+    @keyframes sheen { to { background-position: 100% 0; } }
+
+    .hero-lede { margin-top: 34px; max-width: 640px; font-size: 18.5px; color: var(--dim); text-wrap: pretty; }
+    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 38px; }
+    .copy { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--faint); transition: background 0.15s, color 0.15s; }
+    .copy:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .copy svg { width: 15px; height: 15px; }
+
+    .demo-stage { perspective: 1800px; margin-top: 84px; }
+    /* Hero: screen recording of the real app */
+    .demo { position: relative; }
+    .demo-video { display: block; width: 100%; height: auto; border-radius: 14px; background: #1f1f1f; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.16); }
+    .demo-callout {
+      position: absolute; top: -20px; right: 26px; z-index: 5;
+      display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 52px);
+      padding: 9px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 500;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .demo-callout::before { content: "✦"; }
+    .demo-callout.swap { opacity: 0; transform: translateY(-6px); }
+    .demo-note { margin-top: 12px; text-align: center; font-family: var(--font-mono); font-size: 11.5px; }
+
+    /* Demo window on the dark field: no stage box, a rotating spectrum halo instead */
+    .demo {
+      margin: 0; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible;
+      transform-origin: 50% 0;
+      transform: rotateX(calc((1 - var(--k, 1)) * 16deg)) scale(calc(0.93 + var(--k, 1) * 0.07));
+      will-change: transform;
+    }
+    .demo::before {
+      content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: 16px;
+      background: conic-gradient(from var(--ang), var(--h1), var(--h2), var(--h3), var(--h4), var(--h5), var(--h1));
+      filter: blur(38px); opacity: 0.6; animation: spin 10s linear infinite;
+    }
+    .app { border-radius: 14px; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.22); }
+    .demo-callout { top: -20px; right: 26px; background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.8); }
+    .demo-callout::before { color: var(--h1); }
+    .demo-note { color: var(--faint); margin-top: 18px; }
+    @media (max-width: 860px) { .demo { padding: 0; border-radius: 0; } .demo-callout { top: -18px; right: 12px; } }
+    @media (max-width: 560px) { .demo { margin: 0; padding: 0; } }
+
+    .extension-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; }
+    .extension-badges::before { content: "Browser extensions"; font-family: var(--font-mono); font-size: 12px; color: var(--faint); margin-right: 6px; }
+    .extension-badges img { height: 34px; width: auto; border-radius: 6px; }
+
+    /* Glass surface shared by every panel */
+    .glass, .stats, .card, .bench-panel, .gui-item, .vscode-dl-card, .terminal-opt-wrap, .cli-point {
+      background: var(--glass); border: 1px solid var(--line);
+      backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border-radius: var(--radius); overflow: hidden; }
+    .stat { padding: 30px 30px 28px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; }
+    .stat b { display: block; font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.045em; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .stat b small { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--faint); margin-left: 6px; }
+    .stat span { display: block; margin-top: 10px; font-size: 14px; color: var(--dim); }
+
+    /* Scroll story: a pinned scene scrubbed by scroll position */
+    .story { height: 420vh; }
+    .story-pin { position: sticky; top: 0; height: 100vh; min-height: 560px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); align-items: center; gap: 32px; max-width: 1320px; margin: 0 auto; padding: 90px 28px 40px; }
+    .story-copy .eyebrow { margin-bottom: 26px; }
+    .story-steps { list-style: none; display: grid; gap: 6px; }
+    .story-steps li { padding: 14px 0 14px 22px; border-left: 2px solid var(--line); opacity: 0.32; transition: opacity 0.4s, border-color 0.4s; }
+    .story-steps li.on { opacity: 1; border-left-color: var(--h1); }
+    .story-steps h3 { font-family: var(--font-display); font-size: clamp(22px, 2.4vw, 34px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+    .story-steps p { display: grid; grid-template-rows: 0fr; font-size: 15px; color: var(--dim); transition: grid-template-rows 0.45s, margin-top 0.45s; }
+    .story-steps p > span { overflow: hidden; }
+    .story-steps li.on p { grid-template-rows: 1fr; margin-top: 8px; }
+    .story-view { position: relative; height: min(70vh, 620px); border-radius: 26px; overflow: hidden; }
+    #story { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .story-bar { position: absolute; left: 28px; right: 28px; bottom: 18px; height: 2px; background: var(--line); border-radius: 2px; }
+    .story-bar i { display: block; height: 100%; width: calc(var(--sp, 0) * 100%); background: var(--spectrum); border-radius: 2px; }
+
+    /* Sections */
+    section > .wrap { padding-top: 130px; padding-bottom: 20px; }
+    .sec-head { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 56px; }
+    .sec-no { display: inline-flex; width: max-content; padding: 3px 12px; margin-bottom: 22px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: 12px; color: var(--dim); background: var(--glass); }
+    .sec-no::before { content: "/ "; color: var(--h1); white-space: pre; }
+    .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h1); }
+    .sec-head h2 { margin-top: 16px; max-width: 980px; font-family: var(--font-display); font-size: clamp(36px, 6vw, 88px); line-height: 0.94; letter-spacing: -0.05em; font-weight: 800; text-wrap: balance; }
+    .lede { margin-top: 26px; max-width: 660px; font-size: 17.5px; color: var(--dim); text-wrap: pretty; }
+
+    .ico { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); flex: none; }
+    .ico svg { width: 20px; height: 20px; stroke: var(--h1); }
+
+    /* Engine cards: a spectrum edge follows the pointer */
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card { position: relative; grid-column: span 3; padding: 30px; border-radius: var(--radius); overflow: hidden; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; }
+    .card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(91, 140, 255, 0.3), rgba(199, 125, 255, 0.14) 40%, transparent 70%);
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; }
+    .card.wide { grid-column: span 6; }
+    .card:nth-child(4n + 2) .ico svg { stroke: var(--h2); }
+    .card:nth-child(4n + 3) .ico svg { stroke: var(--h3); }
+    .card:nth-child(4n + 4) .ico svg { stroke: var(--h4); }
+    .card h3 { margin-top: 26px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    .card.wide h3 { font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; }
+    .card p { margin-top: 10px; font-size: 15px; color: var(--dim); }
+    .card.wide p { font-size: 16px; max-width: 460px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .chips span { font-family: var(--font-mono); font-size: 12px; padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--dim); }
+    .sec-more { margin-top: 32px; display: flex; }
+
+    /* Benchmark */
+    .bench { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; }
+    .bench-panel { padding: 34px; border-radius: var(--radius); }
+    .bench-panel h3 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.035em; }
+    .bench-panel h3 small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--faint); }
+    .bars { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
+    .bars li { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+    .bars .track { display: flex; align-items: center; gap: 10px; }
+    .bars .bar { height: 22px; width: calc((100% - 46px) * var(--v) / 100); border-radius: 6px; background: rgba(255, 255, 255, 0.16); transform-origin: left; }
+    .bars .hydra { color: var(--text); font-weight: 500; }
+    .bars .hydra .bar { background: var(--spectrum); box-shadow: 0 0 26px -4px var(--h2); }
+    .bars .val { color: var(--text); font-variant-numeric: tabular-nums; }
+    .js .bars .bar { transform: scaleX(0); transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .js .in-view .bars .bar { transform: none; }
+    .bars li:nth-child(2) .bar { transition-delay: 0.08s; }
+    .bars li:nth-child(3) .bar { transition-delay: 0.16s; }
+    .bars li:nth-child(4) .bar { transition-delay: 0.24s; }
+    .bars li:nth-child(5) .bar { transition-delay: 0.32s; }
+    .bars li:nth-child(6) .bar { transition-delay: 0.4s; }
+    .bench-note { margin-top: 20px; font-size: 13.5px; color: var(--dim); max-width: 780px; }
+    .bench-note a, .dl-sub a, .dl-note a, .tab-repo-links a, footer p a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+    .bench-note a:hover, .dl-sub a:hover, .dl-note a:hover, .tab-repo-links a:hover, footer p a:hover { color: var(--h1); text-decoration-color: var(--h1); }
+
+    /* Kinetic band: two rows that slide against each other as the page scrolls */
+    .band { padding: 130px 0 0; overflow: hidden; }
+    .band div { display: flex; gap: 0.5em; width: max-content; font-family: var(--font-display); font-weight: 800; font-size: clamp(54px, 9vw, 140px); line-height: 1; letter-spacing: -0.05em; white-space: nowrap; will-change: transform; }
+    .band div:first-child { transform: translateX(calc(var(--sx, 0) * -1px)); }
+    .band div:last-child { transform: translateX(calc(var(--sx, 0) * 1px - 40%)); color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.4); }
+    .band i { font-style: normal; color: var(--h1); -webkit-text-stroke: 0; }
+
+    /* Desktop app gallery */
+    .gui-catalog-wrap { padding: 16px 16px 14px; border-radius: 26px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .gui-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1820; }
+    .gui-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: scale(1.03); transition: opacity 0.5s, visibility 0.5s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .gui-slide.active { opacity: 1; visibility: visible; transform: none; }
+    .gui-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .gui-nav-btn { position: absolute; top: 50%; z-index: 2; width: 46px; height: 46px; margin-top: -23px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.8); transition: transform 0.2s; }
+    .gui-nav-btn:hover { transform: scale(1.1); }
+    .gui-nav-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
+    .gui-nav-prev { left: 16px; }
+    .gui-nav-next { right: 16px; }
+    .gui-thumbs { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    .gui-thumbs::-webkit-scrollbar { display: none; }
+    .gui-thumb { flex: none; padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--dim); transition: color 0.15s, border-color 0.15s, background 0.15s; }
+    .gui-thumb-img { display: none; }
+    .gui-thumb:hover { color: var(--text); border-color: var(--line-strong); }
+    .gui-thumb.active { color: var(--bg); background: var(--text); border-color: var(--text); }
+    .gui-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+    .gui-item { padding: 26px; border-radius: var(--radius); }
+    .gui-item h3 { margin-top: 20px; font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .gui-item p { margin-top: 8px; font-size: 14px; color: var(--dim); }
+    .gui-item:nth-child(4n + 2) .ico svg { stroke: var(--h2); }
+    .gui-item:nth-child(4n + 3) .ico svg { stroke: var(--h3); }
+    .gui-item:nth-child(4n + 4) .ico svg { stroke: var(--h4); }
+
+    /* CLI */
+    .cli-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px; align-items: stretch; }
+    .cli-points { display: grid; gap: 14px; }
+    .cli-point { display: flex; gap: 18px; padding: 24px; border-radius: var(--radius); }
+    .cli-point h3 { font-size: 17px; font-weight: 600; }
+    .cli-point p { margin-top: 4px; font-size: 14.5px; color: var(--dim); }
+    .cli-point:nth-child(2) .ico svg { stroke: var(--h2); }
+    .cli-point:nth-child(3) .ico svg { stroke: var(--h3); }
+    .term { position: relative; border-radius: var(--radius); background: rgba(5, 4, 9, 0.86); border: 1px solid var(--line-strong); overflow: hidden; }
+    .term-bar { display: flex; align-items: center; gap: 6px; padding: 14px 20px; border-bottom: 1px solid var(--line); color: var(--faint); font-family: var(--font-mono); font-size: 12.5px; }
+    .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+    .term-bar span { margin-left: 10px; }
+    .term pre { padding: 26px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.85; overflow-x: auto; }
+    .c-dim { color: var(--faint); }
+    .c-accent { color: var(--h1); }
+
+    /* Download */
+    .dl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .dl-sub { font-size: 13.5px; color: var(--dim); max-width: 640px; }
+    .version-tag-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--glass); font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); }
+    .version-tag-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--h1); box-shadow: 0 0 10px var(--h1); }
+    .version-tag-pill span { color: var(--text); font-weight: 500; }
+    .vscode-dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+    .vscode-dl-card { position: relative; padding: 32px 26px 20px; border-radius: var(--radius); }
+    .vscode-dl-card.highlighted { border-color: transparent; background: linear-gradient(var(--glass-strong), var(--glass-strong)) padding-box, conic-gradient(from var(--ang), var(--h1), var(--h2), var(--h3), var(--h4), var(--h1)) border-box; animation: spin 8s linear infinite; }
+    .os-badge { display: none; position: absolute; top: -12px; left: 26px; padding: 3px 12px; border-radius: 999px; background: var(--text); color: var(--bg); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+    .vscode-dl-card.highlighted .os-badge { display: block; }
+    .platform-icon svg { width: 40px; height: 40px; }
+    #card-linux .platform-icon svg path:first-child { fill: #3a3550; }
+    .primary-dl-group { display: grid; gap: 8px; margin-top: 24px; }
+    .primary-dl-group.dual-btn { grid-template-columns: 1fr 1fr; }
+    .vscode-btn-primary { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.06); transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.2s; }
+    .vscode-btn-primary:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+    .highlighted .vscode-btn-primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .highlighted .vscode-btn-primary:hover { background: var(--h1); border-color: var(--h1); }
+    .vscode-btn-primary svg { width: 18px; height: 18px; flex: none; stroke-width: 2; }
+    .btn-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .btn-title { font-weight: 600; font-size: 15px; }
+    .btn-sub { font-size: 12px; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dl-matrix { margin-top: 20px; }
+    .matrix-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .row-label { color: var(--dim); }
+    .pill-group { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .pill { padding: 3px 11px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: 12px; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+    .pill:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .terminal-opt-wrap { margin-top: 14px; border-radius: var(--radius); }
+    .terminal-opt-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 20px 26px; font-size: 15px; font-weight: 500; text-align: left; }
+    .chevron-icon { width: 16px; height: 16px; flex: none; color: var(--h1); transition: transform 0.2s; }
+    .terminal-opt-btn.open .chevron-icon { transform: rotate(180deg); }
+    .install-tabs { padding: 0 26px 24px; }
+    .install-tabs.hidden { display: none; }
+    .tab-row { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+    .tab { flex: none; padding: 9px 12px; font-size: 13.5px; color: var(--dim); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--text); font-weight: 500; border-bottom-color: var(--h1); }
+    .cmd { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 12px 12px 12px 18px; border-radius: 12px; background: rgba(5, 4, 9, 0.8); border: 1px solid var(--line); }
+    .cmd.active { display: flex; }
+    .cmd code { color: var(--dim); font-size: 13px; overflow-x: auto; white-space: nowrap; }
+    .cmd code b { color: var(--h1); font-weight: 500; }
+    .tab-repo-links, .dl-note { margin-top: 16px; font-size: 13.5px; color: var(--dim); }
+
+    /* Footer */
+    footer { margin-top: 110px; border-top: 1px solid var(--line); background: var(--glass-strong); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    footer .wrap { padding-top: 34px; padding-bottom: 46px; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+    .foot-brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+    footer p { flex: 1 1 420px; font-size: 13px; color: var(--dim); }
+    .foot-social a { display: block; color: var(--dim); }
+    .foot-social a:hover { color: var(--text); }
+    .foot-social svg { width: 20px; height: 20px; display: block; }
+
+    /* Scroll reveal: armed only once the script has confirmed it can un-hide */
+    .js .reveal { opacity: 0; transform: translateY(40px); filter: blur(8px); transition: opacity 0.9s, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s; }
+    .js .reveal.in-view { opacity: 1; transform: none; filter: none; }
+    .js .reveal .card, .js .reveal .gui-item, .js .reveal .cli-point { opacity: 0; transform: translateY(30px) scale(0.97); transition: opacity 0.7s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; transition-delay: calc(var(--i, 0) * 70ms); }
+    .js .reveal.in-view .card, .js .reveal.in-view .gui-item, .js .reveal.in-view .cli-point { opacity: 1; transform: none; }
+
+    @media (max-width: 1040px) {
+      .story-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: 18px; padding-top: 96px; }
+      .story-view { height: auto; min-height: 280px; }
+      .story-steps li:not(.on) { display: none; }
+      .story-steps li { border-left-color: var(--h1); padding: 4px 0 4px 16px; }
+      .card, .card.wide { grid-column: span 6; }
+      .bench, .cli-grid, .vscode-dl-grid { grid-template-columns: minmax(0, 1fr); }
+      .gui-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    }
+
+    @media (max-width: 860px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-links { position: absolute; top: 68px; left: 14px; right: 14px; display: none; flex-direction: column; align-items: stretch; padding: 10px; border: 1px solid var(--line-strong); border-radius: 22px; background: rgba(13, 11, 22, 0.96); }
+      .nav-links.open { display: flex; }
+      .nav-links a.nav-cta { margin: 6px 0 0; text-align: center; }
+      .hero { padding-top: 150px; }
+      section > .wrap { padding-top: 90px; }
+      .band { padding-top: 90px; }
+      .demo-stage { margin-top: 64px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .stat { padding: 22px 18px; }
+      .hero-ctas { width: 100%; }
+      .btn { flex: 1 1 100%; }
+      .extension-badges::before { flex: 1 1 100%; text-align: center; margin: 0; }
+      .card, .card.wide { grid-column: span 12; }
+      .gui-grid { grid-template-columns: minmax(0, 1fr); }
+      .gui-nav-btn { display: none; }
+      .bars li { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+      .bench-panel { padding: 22px; }
+      .primary-dl-group.dual-btn { grid-template-columns: minmax(0, 1fr); }
+      .story-pin { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .demo { transform: none; }
+      .js .hero h1 .line > span { transform: none; }
+    }
+
+    /* Minimal pass: one surface, one accent, hairlines instead of glass */
+    .glass, .stats, .card, .bench-panel, .gui-item, .vscode-dl-card, .terminal-opt-wrap, .cli-point, .gui-catalog-wrap, .btn-ghost, .h1-name, .sec-no, .version-tag-pill, footer {
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+    }
+    .hero::before {
+      content: ""; position: absolute; left: 50%; top: -260px; width: min(1100px, 120vw); height: 760px; z-index: -2;
+      transform: translateX(-50%); pointer-events: none;
+      background: radial-gradient(closest-side, rgba(45, 212, 212, 0.16), rgba(45, 212, 212, 0.04) 55%, transparent);
+      animation: breathe 9s ease-in-out infinite alternate;
+    }
+    @keyframes breathe { to { opacity: 0.55; transform: translateX(-50%) scale(1.12); } }
+    #flow { -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 62% 58% at 50% 42%, #000 30%, transparent 100%); }
+    .hero h1 { font-weight: 700; font-size: clamp(48px, 8.8vw, 136px); letter-spacing: -0.05em; }
+    .hero h1 .mute { color: var(--faint); }
+    .sec-head h2 { font-weight: 700; font-size: clamp(34px, 5vw, 68px); line-height: 0.98; }
+    .btn-primary::before { display: none; }
+    .btn-primary:hover { background: var(--h1); }
+    .demo::before { inset: 6% 10% -4%; background: rgba(45, 212, 212, 0.5); filter: blur(90px); opacity: 0.28; animation: none; }
+    .card::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.07), transparent 70%); }
+    .bento, .gui-grid { gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .bento .card, .gui-grid .gui-item { border: 0; border-radius: 0; background: var(--bg); }
+    .card:hover { transform: none; }
+    .ico { background: none; border-color: var(--line-strong); }
+    .bars .hydra .bar { background: var(--text); box-shadow: none; }
+    .bars .bar { background: rgba(255, 255, 255, 0.14); border-radius: 3px; height: 18px; }
+    .vscode-dl-card.highlighted { animation: none; background: var(--glass); border-color: var(--text); }
+    .story-bar i { background: var(--text); }
+    .stats { background: none; border-left: 0; border-right: 0; border-radius: 0; margin-top: 96px; }
+    section > .wrap { padding-top: 160px; }
+    .js .reveal { filter: none; transform: translateY(28px); }
+    @media (max-width: 860px) { section > .wrap { padding-top: 100px; } }
+
+    /* Stats box */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 96px; background: var(--glass); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+    .stat { position: relative; padding: 40px 36px 38px; border-left: 1px solid var(--line); }
+    .stat::before { content: ""; position: absolute; left: 36px; top: 0; width: 28px; height: 2px; background: var(--h1); }
+    .stat b { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-size: clamp(52px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.05em; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .stat b > span { display: inline; margin: 0; font-size: inherit; color: inherit; }
+    .stat b small { margin: 0; font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
+    .stat > span { display: block; margin-top: 16px; font-size: 15.5px; line-height: 1.45; color: var(--dim); }
+    @media (max-width: 1040px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .stat { padding: 30px 22px 26px; } .stat::before { left: 22px; } }
+
+    /* Primary actions carry the logo's teal-to-blue */
+    .btn-primary, .nav-links a.nav-cta, .highlighted .vscode-btn-primary {
+      background: linear-gradient(100deg, #2dd4d4, #2596e8); border-color: transparent; color: #03161c;
+      transition: filter 0.2s, transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-primary:hover, .nav-links a.nav-cta:hover, .highlighted .vscode-btn-primary:hover {
+      background: linear-gradient(100deg, #2dd4d4, #2596e8); color: #03161c; filter: brightness(1.12);
+    }
+    .btn-primary { box-shadow: 0 10px 34px -12px rgba(37, 150, 232, 0.7); }
+    .btn-primary:hover { box-shadow: 0 14px 40px -10px rgba(45, 212, 212, 0.75); }
+
+    /* The product name stays in the h1 for search engines and screen readers, not on screen */
+    .hero h1 .h1-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .hero h1 .h1-name::before { display: none; }
+    .hero { padding-top: 200px; }
+
+    /* Download cards: equal height, one pill row per line */
+    .vscode-dl-grid { align-items: stretch; }
+    .vscode-dl-card { display: flex; flex-direction: column; padding: 32px 22px 20px; }
+    .os-badge { left: 22px; }
+    .matrix-row { gap: 8px; min-height: 47px; }
+    .pill-group { flex-wrap: nowrap; }
+    .pill { padding: 3px 9px; font-size: 11.5px; }
+
+    /* Footer */
+    footer { margin-top: 140px; background: none; }
+    footer .wrap { padding-top: 64px; padding-bottom: 36px; }
+    .foot { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+    .foot-brand { font-size: 20px; gap: 10px; }
+    .foot-about p { flex: none; margin-top: 16px; max-width: 300px; font-size: 14.5px; line-height: 1.55; color: var(--dim); }
+    .foot-col { display: grid; gap: 12px; justify-items: start; }
+    .foot-col h2 { margin-bottom: 4px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
+    .foot-col a { font-size: 14.5px; color: var(--dim); transition: color 0.15s; }
+    .foot-col a:hover { color: var(--text); }
+    .foot-base { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .foot-base p { flex: 1; font-size: 13px; color: var(--faint); }
+    .foot-gh { color: var(--faint); transition: color 0.15s; }
+    .foot-gh:hover { color: var(--text); }
+    .foot-gh svg { width: 20px; height: 20px; display: block; }
+    @media (max-width: 860px) { .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot-about { grid-column: 1 / -1; } footer { margin-top: 90px; } }
+    @media (max-width: 560px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* GitHub link with star count */
+    .nav-links a.nav-gh { display: inline-flex; align-items: center; gap: 8px; }
+    .gh-stars { display: inline-flex; align-items: center; gap: 5px; padding-left: 8px; border-left: 1px solid var(--line-strong); font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .gh-stars b { font-weight: 500; }
+    .gh-star { width: 14px; height: 14px; color: #ffd166; }
+    [hidden] { display: none !important; }
+
+    .hero h1 { font-size: clamp(36px, 8.4vw, 128px); }
+    .hero h1 .line { padding-bottom: 0.2em; margin-bottom: -0.12em; }
+
+    /* Eyebrow inside a heading: keeps the keyword phrase in the h2 itself */
+    .sec-head h2 { margin-top: 0; }
+    .sec-head h2 .eyebrow { display: block; margin-bottom: 16px; font-weight: 400; line-height: 1.6; letter-spacing: 0.08em; }
+    .story-copy h2.eyebrow { font-weight: 400; }
+    .hero-lede strong { color: var(--text); font-weight: 500; }
+
+    /* FAQ */
+    .faq { max-width: 860px; border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+    .faq summary::after { content: ""; flex: none; width: 12px; height: 12px; background: linear-gradient(var(--dim), var(--dim)) center / 100% 1.5px no-repeat, linear-gradient(var(--dim), var(--dim)) center / 1.5px 100% no-repeat; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq summary:hover h3 { color: var(--h1); }
+    .faq details p { max-width: 720px; padding: 0 0 26px; font-size: 16px; color: var(--dim); }
+
+    html { overflow-x: clip; }
+
+    /* Plugins */
+    .sec-head h2 strong, .plug-card h3 strong { font-weight: inherit; background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .plug-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .plug-card { display: flex; align-items: flex-start; gap: 24px; padding: 34px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); transition: border-color 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+    .plug-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+    .plug-card img { flex: none; width: 72px; height: 72px; border-radius: 18px; }
+    .plug-tag { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+    .plug-card h3 { margin-top: 10px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+    .plug-card p { margin-top: 12px; font-size: 15.5px; color: var(--dim); }
+    .plug-points .gui-item h3 { margin-top: 0; }
+    .hero-lede strong { white-space: nowrap; }
+    @media (max-width: 860px) { .plug-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .plug-card { flex-direction: column; gap: 18px; padding: 24px; } }
+  </style>
+</head>
+
+<body>
+
+  <div id="top-sentinel" style="position:absolute; top:0; left:0; width:1px; height:1px;" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="#">
+        <img src="logo-64.png" alt="Hydra Download Manager logo" width="28" height="28">
+        Hydra
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#engine">Engine</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#app">App</a>
+        <a href="#cli">CLI</a>
+        <a href="features.html">Features</a>
+        <a href="plugins.html">Plugins</a>
+        <a href="changelog.html">Changelog</a>
+        <a class="nav-gh" href="https://github.com/ja7ad/hydra" aria-label="Hydra on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        <span class="gh-stars" hidden><svg class="gh-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.1 1.2-6.6L2.5 9.5l6.6-.9L12 2.5z" /></svg><b data-gh-stars></b></span>
+        </a>
+        <a class="nav-cta" href="#download">Download</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path id="nav-toggle-icon-open" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="nav-toggle-icon-close" d="M18 6L6 18M6 6l12 12" style="display:none;" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>
+          <span class="h1-name">Hydra Download Manager (HDM):</span>
+          <span class="line"><span>Every byte takes</span></span>
+          <span class="line"><span class="grad">the fastest path.</span></span>
+        </h1>
+        <p class="hero-lede"><strong>Hydra Download Manager (HDM)</strong> is a free, open-source download manager and accelerator that splits every file
+          across parallel connections and mirror sources, steals byte ranges from lagging peers, and recovers from
+          stalls before a timeout fires. Plugins add <strong>YouTube</strong> and <strong>torrent</strong> downloads. For Windows, macOS, and Linux.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#download" id="hero-dl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" />
+            </svg>
+            <span id="hero-dl-label">Download HDM</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ja7ad/hydra">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="demo-stage">
+      <figure class="demo" id="demo">
+        <div class="demo-callout" aria-hidden="true"><span id="demo-callout">The real app, recorded on a Mac</span></div>
+        <video class="demo-video" id="demo-video" width="1280" height="768" muted loop playsinline preload="none"
+          poster="img/hydra-demo-poster.jpg"
+          aria-label="Screen recording of Hydra Download Manager on macOS: a download of the Linux 6.12 source starts, the progress window shows eight connections being measured and the faster ones kept, and the download completes">
+          <source src="img/hydra-demo.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p class="demo-note">Screen recording of Hydra 1.2.1 on macOS downloading the Linux 6.12 source from kernel.org, sped up about 1.7×.</p>
+      </div>
+
+      <div class="extension-badges" role="group" aria-label="Download browser extensions">
+        <a href="https://chromewebstore.google.com/detail/hydra-download-manager-in/oieelfilllghmbnhofajpgpmmilfihmo">
+          <img src="img/extension-badges/chrome.png" width="120" loading="lazy" decoding="async" alt="Available in the Chrome Web Store" height="34">
+        </a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/hydra-download-manager-in/obemipfpeenmhkdpkobdkeedhdakaoai">
+          <img src="img/extension-badges/edge-small.png" width="128" loading="lazy" decoding="async" alt="Get it from Microsoft Edge" height="34">
+        </a>
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/hdm-integration/">
+          <img src="img/extension-badges/firefox.png" width="97" loading="lazy" decoding="async" alt="Get the Firefox add-on" height="34">
+        </a>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b><span data-count="414">414</span><small>MB/s</small></b><span>1 GB over a 100 ms path at <code>-x 8</code></span></div>
+        <div class="stat"><b><span data-count="6.9">6.9</span><small>MiB</small></b><span>Peak memory during that transfer</span></div>
+        <div class="stat"><b><span data-count="9">9</span></b><span>Language bindings over one C ABI</span></div>
+        <div class="stat"><b><span data-count="3">3</span></b><span>Desktop platforms, x64 and Arm64</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="story" id="how" aria-label="How Hydra downloads a file">
+    <div class="story-pin">
+      <div class="story-copy">
+        <h2 class="eyebrow">How Hydra Download Manager works · keep scrolling</h2>
+        <ol class="story-steps" id="story-steps">
+          <li class="on"><h3>One file, one connection.</h3><p><span>This is how most downloads run: a single stream, as fast as one server feels like going.</span></p></li>
+          <li><h3>Hydra cuts it into ranges.</h3><p><span>The file is partitioned into byte ranges and every range gets its own connection, across as many mirrors as you give it.</span></p></li>
+          <li><h3>One stalls. Nobody waits.</h3><p><span>A collapsing connection is flagged before its timeout fires, and faster peers take over the bytes it still owed.</span></p></li>
+          <li><h3>Every byte, exactly once.</h3><p><span>The ranges close with no gap and no overlap, the checksum is verified, and the file is whole.</span></p></li>
+        </ol>
+      </div>
+      <div class="story-view glass">
+        <canvas id="story" role="img" aria-label="Scroll-driven animation: one file is split into eight byte ranges, each fed by its own connection; one connection stalls and its neighbours take over its range; the ranges merge into a complete, verified file"></canvas>
+        <div class="story-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="engine">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">01</span>
+        <div>
+          <h2><span class="eyebrow">Multi-source acceleration &amp; embedded download engine</span>A scheduler for byte ranges, not just more connections.</h2>
+          <p class="lede">Hydra Download Manager core is a high-performance download accelerator and statistical
+            scheduler, wrapped with a frozen C ABI (<code>libhydra</code>). Embed multi-source downloads, dynamic range
+            stealing, and sub-timeout stall prediction into any application or platform.</p>
+        </div>
+      </div>
+
+      <div class="bento reveal">
+        <div class="card wide">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 17h-8m8-10h-8m-2 0H3m18 5H11m-2 5H3M13 5v4m-4 1v4m8 1v4" />
+            </svg></div>
+          <h3>Adaptive Concurrency</h3>
+          <p>Drains multiple mirrors and parallel HTTP/S/FTP streams simultaneously with per-server automatic ramp up.
+          </p>
+        </div>
+        <div class="card wide">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg></div>
+          <h3>Dynamic Range Stealing</h3>
+          <p>Detects lagging connections mid-flight and transparently reclaims remaining byte ranges for faster peers.
+          </p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12h4l2-7 4 14 2-7h6" />
+            </svg></div>
+          <h3>Sub-Timeout Stall Prediction</h3>
+          <p>Statistical CUSUM estimators flag collapsing connections seconds before standard socket timeouts trigger.
+          </p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4v5c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V7l8-4z M9 12l2 2 4-4" />
+            </svg></div>
+          <h3>End-to-End Integrity</h3>
+          <p>Per-chunk checksum manifests, Content-MD5 validation, and local Reed-Solomon erasure coding against
+            bitrot.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M7 8h10M7 12h10M7 16h6" />
+            </svg></div>
+          <h3>Stable C ABI (<code>libhydra</code>)</h3>
+          <p>One static/shared library and header (<code>hydra.h</code>) with strict ABI 1 forward-compatibility CI
+            gates.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M12 18h.01" />
+            </svg></div>
+          <h3>Android &amp; iOS Mobile</h3>
+          <p>Pre-packaged Android <code>jniLibs</code> and Apple <code>Hydra.xcframework</code> with background
+            execution policy support.</p>
+        </div>
+        <div class="card wide">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+            </svg></div>
+          <h3>Polyglot Language Bindings</h3>
+          <p>Drop-in examples with non-blocking event queues for every language you are likely to embed it in.</p>
+          <div class="chips">
+            <span>C</span><span>C++</span><span>Python</span><span>Swift</span><span>Go</span><span>Kotlin</span><span>Dart</span><span>C#</span><span>Zig</span>
+          </div>
+        </div>
+        <div class="card wide">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+            </svg></div>
+          <h3>Durable Persistence</h3>
+          <p>State persistence across process restarts, flat resident memory, and HTTP CONNECT / SOCKS5 proxies.</p>
+        </div>
+      </div>
+      <div class="sec-more">
+        <a class="btn btn-ghost" href="features.html">
+          <span>Explore all 30 architecture features &amp; deep dives</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmark">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">02</span>
+        <div>
+          <h2><span class="eyebrow">Download manager benchmark</span>Ahead of aria2c at every matched concurrency, on a third of the memory.</h2>
+          <p class="lede">1 GB over a 100 ms path on a VPS test bed, mean of three runs, one client at a time. A bare
+            <code>hydra &lt;url&gt;</code> with no flags matches <code>aria2c -x 4</code>.</p>
+        </div>
+      </div>
+      <div class="bench reveal">
+        <div class="bench-panel">
+          <h3>Average speed <small>MB/s · higher is better</small></h3>
+          <ul class="bars">
+            <li class="hydra"><span>hydra -x 8</span><div class="track"><i class="bar" style="--v:100"></i><span class="val">414</span></div></li>
+            <li><span>aria2c -x 8</span><div class="track"><i class="bar" style="--v:72"></i><span class="val">298</span></div></li>
+            <li class="hydra"><span>hydra default</span><div class="track"><i class="bar" style="--v:72"></i><span class="val">298</span></div></li>
+            <li><span>aria2c -x 4</span><div class="track"><i class="bar" style="--v:68.8"></i><span class="val">285</span></div></li>
+            <li><span>wget</span><div class="track"><i class="bar" style="--v:25.6"></i><span class="val">106</span></div></li>
+            <li><span>curl</span><div class="track"><i class="bar" style="--v:25.1"></i><span class="val">104</span></div></li>
+          </ul>
+        </div>
+        <div class="bench-panel">
+          <h3>Peak memory <small>MiB · lower is better</small></h3>
+          <ul class="bars">
+            <li class="hydra"><span>hydra -x 8</span><div class="track"><i class="bar" style="--v:27.3"></i><span class="val">6.9</span></div></li>
+            <li><span>aria2c -x 8</span><div class="track"><i class="bar" style="--v:100"></i><span class="val">25.3</span></div></li>
+            <li><span>aria2c -x 4</span><div class="track"><i class="bar" style="--v:83.4"></i><span class="val">21.1</span></div></li>
+            <li><span>curl</span><div class="track"><i class="bar" style="--v:43.1"></i><span class="val">10.9</span></div></li>
+            <li><span>wget</span><div class="track"><i class="bar" style="--v:19"></i><span class="val">4.8</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <p class="bench-note">nginx serves from RAM in a network namespace with 50 ms of delay each way. Full table,
+        live-host runs and the scripts to reproduce them are in the
+        <a href="https://github.com/ja7ad/hydra#benchmark">README benchmark section</a>.</p>
+    </div>
+  </section>
+
+  <section class="gui" id="app">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">03</span>
+        <div>
+          <h2><span class="eyebrow">Open-source download manager for Windows, macOS, Linux</span>A native desktop app that feels like the one you already know.</h2>
+          <p class="lede">Hydra Download Manager (HDM) wraps the acceleration engine in a native, localized desktop
+            interface for Windows, macOS, and Linux — an open-source alternative to classic download managers like IDM,
+            FDM, and JDownloader.</p>
+        </div>
+      </div>
+      <div class="gui-catalog-wrap">
+        <!-- Main Display Stage -->
+        <div class="gui-stage" id="gui-stage">
+          <button class="gui-nav-btn gui-nav-prev" id="gui-prev" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div class="gui-slide active" data-index="0">
+            <img src="img/screenshot.jpg" alt="Hydra Download Manager main window showing active and queued downloads list, category sidebar, and toolbar controls" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="1">
+            <img src="img/screenshot2.jpg" alt="Hydra Download Manager active download progress dialog with transfer speed, multi-connection segments, and speed limiter" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="2">
+            <img src="img/screenshot3.jpg" alt="Hydra Download Manager batch download dialog for selecting and importing multiple release links simultaneously" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="3">
+            <img src="img/screenshot4.jpg" alt="Hydra Download Manager HLS and M3U8 video stream capture dialog with selectable stream quality options up to 1080p HD" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="4">
+            <img src="img/screenshot5.jpg" alt="Hydra browser extension integrating with web browser to detect and capture multiple download links directly from a page" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="5">
+            <img src="img/screenshot6.jpg" alt="Hydra Download Manager scheduler window showing download queues, time-based triggers, and periodic synchronization options" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="6">
+            <img src="img/screenshot7.jpg" alt="Hydra Download Manager live stream capture setup showing address input, authentication, and stream quality selection" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="7">
+            <img src="img/screenshot8.jpg" alt="Hydra Download Manager live stream recording monitor showing recorded segments, duration, transfer rate, and progress" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="8">
+            <img src="img/screenshot9.jpg" alt="Hydra Download Manager configuration window displaying browser extension integration for Chrome and Firefox" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+          <div class="gui-slide" data-index="9">
+            <img src="img/screenshot10.jpg" alt="Hydra Download Manager download file info dialog showing source URL, destination folder, category, and file size" loading="lazy" width="1920" height="1080" decoding="async">
+          </div>
+
+          <button class="gui-nav-btn gui-nav-next" id="gui-next" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Thumbnails Catalog -->
+        <div class="gui-thumbs" id="gui-thumbs" role="tablist" aria-label="Screenshot Gallery">
+          <button class="gui-thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Screenshot 1: Main Window">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">1. Main Window</span>
+          </button>
+          <button class="gui-thumb" data-index="1" role="tab" aria-selected="false" aria-label="Screenshot 2: Download Progress">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot2.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">2. Download Progress</span>
+          </button>
+          <button class="gui-thumb" data-index="2" role="tab" aria-selected="false" aria-label="Screenshot 3: Batch Download">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot3.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">3. Batch Download</span>
+          </button>
+          <button class="gui-thumb" data-index="3" role="tab" aria-selected="false" aria-label="Screenshot 4: Stream Downloader">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot4.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">4. Stream Downloader</span>
+          </button>
+          <button class="gui-thumb" data-index="4" role="tab" aria-selected="false" aria-label="Screenshot 5: Browser Extension">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot5.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">5. Browser Extension</span>
+          </button>
+          <button class="gui-thumb" data-index="5" role="tab" aria-selected="false" aria-label="Screenshot 6: Scheduler &amp; Queues">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot6.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">6. Scheduler &amp; Queues</span>
+          </button>
+          <button class="gui-thumb" data-index="6" role="tab" aria-selected="false" aria-label="Screenshot 7: Stream Capture">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot7.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">7. Stream Capture</span>
+          </button>
+          <button class="gui-thumb" data-index="7" role="tab" aria-selected="false" aria-label="Screenshot 8: Recording Status">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot8.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">8. Recording Status</span>
+          </button>
+          <button class="gui-thumb" data-index="8" role="tab" aria-selected="false" aria-label="Screenshot 9: Configuration">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot9.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">9. Configuration</span>
+          </button>
+          <button class="gui-thumb" data-index="9" role="tab" aria-selected="false" aria-label="Screenshot 10: Download File Info">
+            <div class="gui-thumb-img">
+              <img src="img/screenshot10.jpg" alt="" loading="lazy" width="1920" height="1080" decoding="async">
+            </div>
+            <span class="gui-thumb-label">10. File Info</span>
+          </button>
+        </div>
+      </div>
+      <div class="gui-grid reveal">
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16v11H4zM2 19h20M9 8l3 3 3-3" />
+            </svg></div>
+          <h3>Browser Extension Integration</h3>
+          <p>Official browser integration for Chrome, Edge, Firefox, and Safari hands downloads to HDM over a local
+            WebSocket bridge, with a native-messaging fallback that can launch the app on demand.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg></div>
+          <h3>Queues &amp; scheduler</h3>
+          <p>Group downloads into queues with scheduled start and stop times, retry tracking, and one-click start or
+            stop for the whole queue.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6zM2 9h20M9 3l3 6 3-6" />
+            </svg></div>
+          <h3>Power save mode</h3>
+          <p>One toggle cuts interface wakeups: slower refresh, no progress animation, coarser transfer ticks.
+            Download speed is unchanged while your battery lasts longer.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 3v4h6V3M9 12h6M9 16h4" />
+            </svg></div>
+          <h3>Clipboard watching</h3>
+          <p>Copy a link and Hydra picks it up automatically, filtered by the file types you choose, with per-site
+            exceptions when you want it to stay out of the way.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M12 6V3M12 21v-3M6 12H3m18 0h-3M7.8 7.8L5.6 5.6m12.8 12.8l-2.2-2.2m0-8.4l2.2-2.2M5.6 18.4l2.2-2.2" />
+              <circle cx="12" cy="12" r="3" />
+            </svg></div>
+          <h3>Speed limits &amp; connection caps</h3>
+          <p>Cap bandwidth to a fixed budget per interval and set the default connection count per download, so
+            background transfers never starve your video call.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7l4-4h10l4 4M3 7v12a2 2 0 002 2h14a2 2 0 002-2V7M3 7h18M10 12h4" />
+            </svg></div>
+          <h3>Categories &amp; auto-sorting</h3>
+          <p>Compressed, Documents, Music, Programs, Video: incoming files are routed to the right category and folder
+            by type, each with its own default directory.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <path d="M8 21h8M12 17v4M12 8v5M9.5 10.5L12 13l2.5-2.5" />
+            </svg></div>
+          <h3>Lives in your tray</h3>
+          <p>System tray with light and dark aware icons, launch on startup, minimize to tray, and optional hiding
+            from the Dock or taskbar for a fully background setup.</p>
+        </div>
+        <div class="gui-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+            </svg></div>
+          <h3>Localized, with event sounds</h3>
+          <p>A translated interface, per-event sounds for completed or failed downloads, and a completion dialog with
+            Open and Open-folder shortcuts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">04</span>
+        <div>
+          <h2><span class="eyebrow">Download manager plugins</span><strong>YouTube</strong> and <strong>torrents</strong>, one plugin away.</h2>
+          <p class="lede">Plugins teach Hydra how to reach content it cannot fetch on its own. The plugin works out
+            what to download; Hydra does the downloading, with the same scheduling, resume and verification as every
+            other file.</p>
+        </div>
+      </div>
+      <div class="plug-grid reveal">
+        <a class="plug-card" href="plugins.html">
+          <img src="plugins/img/hydra.youtube/icon.svg" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <div>
+            <span class="plug-tag">Official plugin</span>
+            <h3><strong>YouTube</strong> videos and playlists</h3>
+            <p>Download YouTube videos and playlists with your choice of video quality, audio format and subtitles.
+              Uses yt-dlp for metadata and ffmpeg to combine tracks or convert audio.</p>
+          </div>
+        </a>
+        <a class="plug-card" href="plugins.html">
+          <img src="plugins/img/hydra.torrent/icon.svg" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <div>
+            <span class="plug-tag">Official plugin</span>
+            <h3><strong>Torrents</strong> and magnet links</h3>
+            <p>Download magnet links and torrent files with the built-in libtorrent engine. Choose which files to
+              save, and set upload limits and seeding time.</p>
+          </div>
+        </a>
+      </div>
+      <div class="gui-grid plug-points reveal">
+        <div class="gui-item">
+          <h3>Permissions you approve</h3>
+          <p>Every capability a plugin wants is declared in its manifest, shown to you at install, and enforced by
+            Hydra on every request.</p>
+        </div>
+        <div class="gui-item">
+          <h3>Sandboxed by design</h3>
+          <p>A plugin is a WebAssembly module with no ambient access to your system. It resolves addresses; it never
+            carries the bulk bytes.</p>
+        </div>
+        <div class="gui-item">
+          <h3>Signed and checksummed</h3>
+          <p>Catalog entries can pin a package checksum and a publisher signing key, so what you install is what was
+            published.</p>
+        </div>
+        <div class="gui-item">
+          <h3>Updates on your terms</h3>
+          <p>Check for plugin updates in the app or with <code>hydra plugin update</code>. Nothing updates without
+            your approval.</p>
+        </div>
+      </div>
+      <div class="sec-more">
+        <a class="btn btn-ghost" href="plugins.html">
+          <span>Browse the plugin catalog</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cli">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">05</span>
+        <div>
+          <h2><span class="eyebrow">Download manager for the terminal · CLI &amp; TUI</span>The same engine, one command away.</h2>
+          <p class="lede">The same high-performance download accelerator engine drives a scriptable CLI and a
+            full-screen interactive queue manager, giving servers, containers, and terminal users multi-source download
+            acceleration.</p>
+        </div>
+      </div>
+      <div class="cli-grid reveal">
+        <div class="cli-points">
+          <div class="cli-point">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 7l5 5-5 5M12 19h7" />
+              </svg></div>
+            <div>
+              <h3>wget and curl compatibility</h3>
+              <p>Compat personalities accept common wget and curl flags as-is, so Hydra drops into existing scripts
+                without edits.</p>
+            </div>
+          </div>
+          <div class="cli-point">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 9h18M7 13h6M7 16h10" />
+              </svg></div>
+            <div>
+              <h3>Interactive queue manager</h3>
+              <p>A full-screen TUI for adding, pausing, resuming, and monitoring queued downloads without leaving the
+                shell.</p>
+            </div>
+          </div>
+          <div class="cli-point">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 4v5c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V7l8-4z M9 12l2 2 4-4" />
+              </svg></div>
+            <div>
+              <h3>Remote checksum lookup</h3>
+              <p>Inspect server-advertised digests before downloading, or verify the finished file against a target hash
+                inline.</p>
+            </div>
+          </div>
+        </div>
+        <div class="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>hydra</span></div>
+          <pre><span class="c-dim"># saturate the link across two mirrors, 8 connections</span>
+<span class="c-cmd">$ hydra <span class="c-accent">-x 8</span> https://mirror1.example.org/ubuntu.iso \
+        https://mirror2.example.org/ubuntu.iso</span>
+
+<span class="c-dim"># reuse your wget muscle memory</span>
+<span class="c-cmd">$ hydra <span class="c-accent">--compat=wget</span> -c -O kernel.tar.xz https://cdn.kernel.org/...</span>
+
+<span class="c-dim"># verify against a target hash while downloading</span>
+<span class="c-cmd">$ hydra <span class="c-accent">--checksum</span> sha256:e3b0c442... https://example.com/release.tar.gz</span>
+
+<span class="c-dim"># open the interactive queue</span>
+<span class="c-cmd">$ hydra <span class="c-accent">interactive</span></span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">06</span>
+        <div>
+          <h2><span class="eyebrow">Download Hydra Download Manager (HDM)</span>Get Hydra for your platform.</h2>
+          <p class="lede">Free, open-source download manager and accelerator for Windows, macOS, and Linux. Desktop
+            GUI, CLI, TUI, and browser integration included.</p>
+        </div>
+      </div>
+      <div class="dl-head">
+        <p class="dl-sub"><a href="https://github.com/ja7ad/hydra#code-signing-policy">Code signing policy</a>: free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p>
+        <div class="version-tag-pill" id="latest-ver-badge">Latest release: <span id="ver-tag">v1.2.0</span></div>
+      </div>
+
+        <div class="vscode-dl-grid">
+          <!-- Windows Card -->
+          <div class="vscode-dl-card" id="card-win">
+            <div class="os-badge">Recommended for Windows</div>
+            <div class="platform-icon">
+              <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0 12.4L35.6 7.5V41.3H0V12.4ZM0 45.7H35.6V79.5L0 74.6V45.7ZM39.6 6.9L88 0V41.3H39.6V6.9ZM39.6 45.7H88V87L39.6 80.1V45.7Z"
+                  fill="#00ADEF" />
+              </svg>
+            </div>
+            <div class="primary-dl-group">
+              <a class="vscode-btn-primary" id="btn-primary-win"
+                href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-x64-setup.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" />
+                </svg>
+                <div class="btn-text">
+                  <span class="btn-title">Windows</span>
+                  <span class="btn-sub">Windows 10, 11</span>
+                </div>
+              </a>
+            </div>
+            <div class="dl-matrix">
+              <div class="matrix-row">
+                <span class="row-label">User Installer</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="win-x64-setup"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-x64-setup.exe">x64</a>
+                  <a class="pill" data-asset="win-arm64-setup"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-arm64-setup.exe">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">System Installer</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="win-x64-setup"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-x64-setup.exe">x64</a>
+                  <a class="pill" data-asset="win-arm64-setup"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-arm64-setup.exe">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Portable</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="win-x64-portable"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-portable-amd64.zip">x64</a>
+                  <a class="pill" data-asset="win-arm64-portable"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-portable-arm64.zip">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Archive (.zip)</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="win-x64-zip"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-amd64.zip">x64</a>
+                  <a class="pill" data-asset="win-arm64-zip"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-windows-arm64.zip">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">CLI</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="win-cli-x64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-windows-amd64.zip">x64</a>
+                  <a class="pill" data-asset="win-cli-arm64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-windows-arm64.zip">Arm64</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Linux Card -->
+          <div class="vscode-dl-card" id="card-linux">
+            <div class="os-badge">Recommended for Linux</div>
+            <div class="platform-icon">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M50 6C34 6 22 19 22 36C22 47 18 57 12 67C8 73.5 5 78 5 83C5 92 17 96 30 96C34 96 42 94 50 94C58 94 66 96 70 96C83 96 95 92 95 83C95 78 92 73.5 88 67C82 57 78 47 78 36C78 19 66 6 50 6Z"
+                  fill="#1E293B" />
+                <path d="M50 38C35 38 25 52 25 70C25 83 35 88 50 88C65 88 75 83 75 70C75 52 65 38 50 38Z"
+                  fill="#F8FAFC" />
+                <ellipse cx="43" cy="25" rx="5" ry="7" fill="#FFFFFF" />
+                <ellipse cx="57" cy="25" rx="5" ry="7" fill="#FFFFFF" />
+                <ellipse cx="44.5" cy="26" rx="2.5" ry="3.5" fill="#0F172A" />
+                <ellipse cx="55.5" cy="26" rx="2.5" ry="3.5" fill="#0F172A" />
+                <circle cx="45.5" cy="24.5" r="1" fill="#FFFFFF" />
+                <circle cx="56.5" cy="24.5" r="1" fill="#FFFFFF" />
+                <path d="M40 33C40 33 45 41 50 41C55 41 60 33 60 33C60 33 55 44 50 44C45 44 40 33 40 33Z"
+                  fill="#F59E0B" />
+                <path d="M42 34C42 34 46 39 50 39C54 39 58 34 58 34C58 34 54 42 50 42C46 42 42 34 42 34Z"
+                  fill="#D97706" />
+                <path d="M26 86C20 86 14 91 18 95C22 98 34 97 38 92C40 89.5 32 86 26 86Z" fill="#F59E0B" />
+                <path d="M74 86C80 86 88 89.5 90 92C94 97 82 98 78 95C74 91 68 86 74 86Z" fill="#F59E0B" />
+              </svg>
+            </div>
+            <div class="primary-dl-group dual-btn">
+              <a class="vscode-btn-primary" id="btn-primary-deb"
+                href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager_1.2.0_amd64.deb">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" />
+                </svg>
+                <div class="btn-text">
+                  <span class="btn-title">.deb</span>
+                  <span class="btn-sub">Debian, Ubuntu</span>
+                </div>
+              </a>
+              <a class="vscode-btn-primary" id="btn-primary-rpm"
+                href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager-1.2.0-1.x86_64.rpm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" />
+                </svg>
+                <div class="btn-text">
+                  <span class="btn-title">.rpm</span>
+                  <span class="btn-sub">Red Hat, Fedora, SUSE</span>
+                </div>
+              </a>
+            </div>
+            <div class="dl-matrix">
+              <div class="matrix-row">
+                <span class="row-label">.deb</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="linux-x64-deb"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager_1.2.0_amd64.deb">x64</a>
+                  <a class="pill" data-asset="linux-arm64-deb"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager_1.2.0_arm64.deb">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">.rpm</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="linux-x64-rpm"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager-1.2.0-1.x86_64.rpm">x64</a>
+                  <a class="pill" data-asset="linux-arm64-rpm"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-download-manager-1.2.0-1.aarch64.rpm">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Ubuntu PPA</span>
+                <div class="pill-group">
+                  <a class="pill" href="https://launchpad.net/~sonycore/+archive/ubuntu/hydra" target="_blank"
+                    rel="noopener">Launchpad PPA</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Fedora COPR</span>
+                <div class="pill-group">
+                  <a class="pill" href="https://copr.fedorainfracloud.org/coprs/sonycore/hydra/" target="_blank"
+                    rel="noopener">Fedora COPR</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Arch Linux AUR</span>
+                <div class="pill-group">
+                  <a class="pill" href="https://aur.archlinux.org/packages/hydra-download-manager" target="_blank"
+                    rel="noopener">AUR</a>
+                  <a class="pill" href="https://aur.archlinux.org/packages/hydra-download-manager-bin" target="_blank"
+                    rel="noopener">AUR (bin)</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Portable</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="linux-x64-tar"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-linux-amd64.tar.gz">x64</a>
+                  <a class="pill" data-asset="linux-arm64-tar"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-linux-arm64.tar.gz">Arm64</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">CLI</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="linux-cli-x64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-linux-amd64.tar.gz">x64</a>
+                  <a class="pill" data-asset="linux-cli-arm64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-linux-arm64.tar.gz">Arm64</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- macOS Card -->
+          <div class="vscode-dl-card" id="card-mac">
+            <div class="os-badge">Recommended for macOS</div>
+            <div class="platform-icon">
+              <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.84c.67-.82 1.13-1.96.99-3.1-.98.04-2.17.65-2.87 1.47-.63.73-1.18 1.89-1.03 3.01 1.1.09 2.23-.55 2.91-1.38" />
+              </svg>
+            </div>
+            <div class="primary-dl-group">
+              <a class="vscode-btn-primary" id="btn-primary-mac"
+                href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/Hydra-1.2.0-arm64.dmg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16" />
+                </svg>
+                <div class="btn-text">
+                  <span class="btn-title">Mac</span>
+                  <span class="btn-sub">macOS 11.0+</span>
+                </div>
+              </a>
+            </div>
+            <div class="dl-matrix">
+              <div class="matrix-row">
+                <span class="row-label">.dmg</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="mac-x64-dmg"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/Hydra-1.2.0-x86_64.dmg">Intel chip</a>
+                  <a class="pill" data-asset="mac-arm64-dmg"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/Hydra-1.2.0-arm64.dmg">Apple
+                    silicon</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">.pkg</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="mac-x64-pkg"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/Hydra-1.2.0-x86_64.pkg">Intel chip</a>
+                  <a class="pill" data-asset="mac-arm64-pkg"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/Hydra-1.2.0-arm64.pkg">Apple
+                    silicon</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">Portable</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="mac-x64-tar"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-macos-amd64.tar.gz">Intel
+                    chip</a>
+                  <a class="pill" data-asset="mac-arm64-tar"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-1.2.0-macos-arm64.tar.gz">Apple
+                    silicon</a>
+                </div>
+              </div>
+              <div class="matrix-row">
+                <span class="row-label">CLI</span>
+                <div class="pill-group">
+                  <a class="pill" data-asset="mac-cli-x64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-macos-amd64.tar.gz">Intel
+                    chip</a>
+                  <a class="pill" data-asset="mac-cli-arm64"
+                    href="https://github.com/ja7ad/hydra/releases/download/v1.2.0/hydra-cli-1.2.0-macos-arm64.tar.gz">Apple
+                    silicon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Install via Terminal Section -->
+        <div class="terminal-opt-wrap">
+          <button class="terminal-opt-btn" id="terminal-dl-toggle" aria-expanded="false">
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+            <span>Install via Terminal / Package Managers (Optional)</span>
+          </button>
+
+          <div class="install-tabs hidden" id="install-tabs-box">
+            <div class="tab-row" role="tablist" aria-label="Install command by platform">
+              <button class="tab active" role="tab" aria-selected="true" data-target="cmd-unix">macOS / Linux</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-ppa">Ubuntu PPA</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-copr">Fedora COPR</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-aur">Arch AUR</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-brew">Homebrew</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-win">Windows</button>
+              <button class="tab" role="tab" aria-selected="false" data-target="cmd-winget">Winget</button>
+            </div>
+            <div class="cmd active" id="cmd-unix">
+              <code><b>curl</b> -fsSL https://raw.githubusercontent.com/ja7ad/hydra/main/install.sh | <b>bash</b></code>
+              <button class="copy" aria-label="Copy install command"
+                data-copy="curl -fsSL https://raw.githubusercontent.com/ja7ad/hydra/main/install.sh | bash">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-ppa">
+              <code><b>sudo add-apt-repository</b> ppa:sonycore/hydra &amp;&amp; <b>sudo apt update</b> &amp;&amp; <b>sudo apt install</b> hydra-download-manager</code>
+              <button class="copy" aria-label="Copy install command"
+                data-copy="sudo add-apt-repository ppa:sonycore/hydra &amp;&amp; sudo apt update &amp;&amp; sudo apt install hydra-download-manager">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-copr">
+              <code><b>sudo dnf copr enable</b> sonycore/hydra &amp;&amp; <b>sudo dnf install</b> hydra-download-manager</code>
+              <button class="copy" aria-label="Copy install command"
+                data-copy="sudo dnf copr enable sonycore/hydra &amp;&amp; sudo dnf install hydra-download-manager">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-aur">
+              <code><b>paru</b> -S hydra-download-manager-bin</code>
+              <button class="copy" aria-label="Copy install command" data-copy="paru -S hydra-download-manager-bin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-brew">
+              <code><b>brew</b> install ja7ad/tap/hydra</code>
+              <button class="copy" aria-label="Copy install command" data-copy="brew install ja7ad/tap/hydra">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-win">
+              <code><b>irm</b> https://raw.githubusercontent.com/ja7ad/hydra/main/install.ps1 | <b>iex</b></code>
+              <button class="copy" aria-label="Copy install command"
+                data-copy="irm https://raw.githubusercontent.com/ja7ad/hydra/main/install.ps1 | iex">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <div class="cmd" id="cmd-winget">
+              <code><b>winget install</b> ja7ad.Hydra</code>
+              <button class="copy" aria-label="Copy install command" data-copy="winget install ja7ad.Hydra">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V6a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h2" />
+                </svg>
+              </button>
+            </div>
+            <p class="tab-repo-links">
+              Repositories:
+              <a href="https://launchpad.net/~sonycore/+archive/ubuntu/hydra" target="_blank" rel="noopener">Launchpad
+                Ubuntu PPA</a> ·
+              <a href="https://copr.fedorainfracloud.org/coprs/sonycore/hydra/" target="_blank" rel="noopener">Fedora
+                COPR</a> ·
+              <a href="https://aur.archlinux.org/packages/hydra-download-manager-bin" target="_blank"
+                rel="noopener">Arch Linux AUR</a> ·
+              <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/ja7ad/Hydra" target="_blank"
+                rel="noopener">Windows Package Manager</a>
+            </p>
+          </div>
+        </div>
+
+        <p class="dl-note">Looking for source code or earlier releases? View all assets on the <a
+            href="https://github.com/ja7ad/hydra/releases">GitHub Releases page</a>.</p>
+
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-no">07</span>
+        <div>
+          <h2><span class="eyebrow">Download manager FAQ</span>Questions about Hydra Download Manager.</h2>
+        </div>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary><h3>What is Hydra Download Manager (HDM)?</h3></summary>
+          <p>Hydra Download Manager, or HDM, is a free, open-source download manager and download accelerator for Windows, macOS and Linux. It splits each file across parallel connections and mirror sources, hands byte ranges from slow connections to faster ones, and resumes interrupted downloads.</p>
+        </details>
+        <details>
+          <summary><h3>Is Hydra Download Manager free?</h3></summary>
+          <p>Yes. HDM is free and open source. The desktop app and CLI are licensed GPL-3.0-or-later and the core libraries are MIT / Apache-2.0. There is no paid tier, and the app contains no advertising, analytics or telemetry code.</p>
+        </details>
+        <details>
+          <summary><h3>How is HDM different from other download managers like IDM, FDM or JDownloader?</h3></summary>
+          <p>HDM is an open-source alternative built around a download engine rather than around a window. The engine predicts stalling connections before their timeout fires and reassigns their remaining byte ranges, and the same engine powers the desktop app, the command line and the embeddable libhydra library. In our test of 1 GB over a 100 ms path, hydra reached 414 MB/s with 8 connections against 298 MB/s for aria2c, using 6.9 MiB of memory.</p>
+        </details>
+        <details>
+          <summary><h3>Which platforms does the download manager support?</h3></summary>
+          <p>The desktop download manager runs on Windows 10 and 11, macOS 11 or later, and Linux, on both x64 and Arm64. Linux packages are available as .deb, .rpm, an Ubuntu PPA, Fedora COPR and the Arch AUR. The libhydra engine can also be embedded in Android and iOS apps.</p>
+        </details>
+        <details>
+          <summary><h3>Does HDM work with my browser?</h3></summary>
+          <p>Yes. Official extensions for Chrome, Edge, Firefox and Safari hand downloads to the Hydra app running on your own computer. Nothing is sent to a remote server.</p>
+        </details>
+        <details>
+          <summary><h3>Can I use Hydra Download Manager from the terminal?</h3></summary>
+          <p>Yes. HDM ships a scriptable command-line download manager that accepts common wget and curl flags, plus a full-screen interactive queue manager for servers, containers and terminal users.</p>
+        </details>
+        <details>
+          <summary><h3>Can HDM download videos and streams?</h3></summary>
+          <p>The desktop app can capture HLS / M3U8 video streams and record live streams, and plugins add YouTube and torrent downloads.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="foot-about">
+          <a class="foot-brand" href="#">
+            <img src="logo-64.png" alt="" width="28" height="28">
+            Hydra
+          </a>
+          <p>Free, open-source download manager and accelerator for Windows, macOS, and Linux.</p>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2>Product</h2>
+          <a href="#download">Download</a>
+          <a href="features.html">Features</a>
+          <a href="plugins.html">Plugins</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2>Project</h2>
+          <a href="https://github.com/ja7ad/hydra">GitHub</a>
+          <a href="https://github.com/ja7ad/hydra/releases">Releases</a>
+          <a href="https://github.com/ja7ad/hydra#benchmark">Benchmark</a>
+        </nav>
+        <nav class="foot-col" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="https://github.com/ja7ad/hydra/blob/main/LICENSING.md">Licensing</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://github.com/ja7ad/hydra#code-signing-policy">Code signing policy</a>
+        </nav>
+      </div>
+      <div class="foot-base">
+        <p>GPL-3.0-or-later (CLI) with MIT / Apache-2.0 core libraries.</p>
+        <a class="foot-gh" href="https://github.com/ja7ad/hydra" aria-label="Hydra on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll Sentinel and Mobile Menu Navigation Toggle
+    const nav = document.getElementById("nav");
+    const navLinks = document.getElementById("nav-links");
+    const navToggle = document.getElementById("nav-toggle");
+    const iconOpen = document.getElementById("nav-toggle-icon-open");
+    const iconClose = document.getElementById("nav-toggle-icon-close");
+
+    new IntersectionObserver(([e]) => nav.classList.toggle("scrolled", !e.isIntersecting))
+      .observe(document.getElementById("top-sentinel"));
+
+    if (navToggle && navLinks) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (iconOpen && iconClose) {
+          iconOpen.style.display = isOpen ? "none" : "block";
+          iconClose.style.display = isOpen ? "block" : "none";
+        }
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+          if (iconOpen && iconClose) {
+            iconOpen.style.display = "block";
+            iconClose.style.display = "none";
+          }
+        });
+      });
+    }
+
+    // Terminal Download Section Toggle
+    const terminalDlToggle = document.getElementById("terminal-dl-toggle");
+    const installTabsBox = document.getElementById("install-tabs-box");
+    if (terminalDlToggle && installTabsBox) {
+      terminalDlToggle.addEventListener("click", () => {
+        const isHidden = installTabsBox.classList.toggle("hidden");
+        terminalDlToggle.classList.toggle("open", !isHidden);
+        terminalDlToggle.setAttribute("aria-expanded", isHidden ? "false" : "true");
+      });
+    }
+
+    // Install Command Tabs
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        document.querySelectorAll(".cmd").forEach((c) => c.classList.remove("active"));
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        const targetCmd = document.getElementById(tab.dataset.target);
+        if (targetCmd) targetCmd.classList.add("active");
+      });
+    });
+
+    // Copy to Clipboard Buttons with UI feedback
+    document.querySelectorAll(".copy").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const textToCopy = btn.dataset.copy;
+        if (!textToCopy) return;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          const originalSVG = btn.innerHTML;
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+          setTimeout(() => {
+            btn.innerHTML = originalSVG;
+          }, 2000);
+        } catch (err) {
+          console.error("Failed to copy:", err);
+        }
+      });
+    });
+
+    // Desktop GUI Screenshot Gallery Catalog
+    (() => {
+      const slides = document.querySelectorAll(".gui-slide");
+      const thumbs = document.querySelectorAll(".gui-thumb");
+      const prevBtn = document.getElementById("gui-prev");
+      const nextBtn = document.getElementById("gui-next");
+      const stage = document.getElementById("gui-stage");
+      if (!slides.length || !thumbs.length) return;
+
+      let currentIndex = 0;
+
+      function goToSlide(index) {
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        currentIndex = index;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === currentIndex);
+        });
+        thumbs.forEach((thumb, i) => {
+          const isActive = i === currentIndex;
+          thumb.classList.toggle("active", isActive);
+          thumb.setAttribute("aria-selected", isActive ? "true" : "false");
+          if (isActive) {
+            thumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+          }
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener("click", () => {
+          const idx = parseInt(thumb.dataset.index, 10);
+          if (!isNaN(idx)) goToSlide(idx);
+        });
+      });
+
+      // Touch swipe support on stage
+      let touchStartX = 0;
+      let touchEndX = 0;
+      if (stage) {
+        stage.addEventListener("touchstart", (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchStartX - touchEndX > 45) {
+            goToSlide(currentIndex + 1);
+          } else if (touchEndX - touchStartX > 45) {
+            goToSlide(currentIndex - 1);
+          }
+        }, { passive: true });
+      }
+    })();
+
+    // OS Auto-Detection & Highlighting
+    (() => {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+      let os = "linux";
+      if (/mac/i.test(platform) || /macintosh|mac os x/i.test(ua)) os = "mac";
+      else if (/win/i.test(platform) || /windows/i.test(ua)) os = "win";
+
+      const card = document.getElementById(`card-${os}`);
+      if (card) card.classList.add("highlighted");
+    })();
+
+    // Live Release & Download Asset Resolver from GitHub API
+    (async () => {
+      try {
+        const res = await fetch("https://api.github.com/repos/ja7ad/hydra/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.tag_name) return;
+
+        const verTag = data.tag_name;
+        const tagEl = document.getElementById("ver-tag");
+        if (tagEl) tagEl.textContent = verTag;
+
+        if (!Array.isArray(data.assets)) return;
+
+        const assetMap = {};
+        data.assets.forEach(a => {
+          const name = a.name.toLowerCase();
+          const url = a.browser_download_url;
+
+          // Windows
+          if (name.includes("windows-x64-setup.exe")) assetMap["win-x64-setup"] = url;
+          if (name.includes("windows-arm64-setup.exe")) assetMap["win-arm64-setup"] = url;
+          if (name.includes("windows-portable-amd64.zip")) assetMap["win-x64-portable"] = url;
+          if (name.includes("windows-portable-arm64.zip")) assetMap["win-arm64-portable"] = url;
+          if (name.includes("windows-amd64.zip") && !name.includes("hydra-cli")) assetMap["win-x64-zip"] = url;
+          if (name.includes("windows-arm64.zip") && !name.includes("hydra-cli")) assetMap["win-arm64-zip"] = url;
+          if (name.includes("hydra-cli") && name.includes("windows-amd64")) assetMap["win-cli-x64"] = url;
+          if (name.includes("hydra-cli") && name.includes("windows-arm64")) assetMap["win-cli-arm64"] = url;
+
+          // Linux
+          if (name.endsWith("_amd64.deb")) assetMap["linux-x64-deb"] = url;
+          if (name.endsWith("_arm64.deb")) assetMap["linux-arm64-deb"] = url;
+          if (name.includes("x86_64.rpm")) assetMap["linux-x64-rpm"] = url;
+          if (name.includes("aarch64.rpm")) assetMap["linux-arm64-rpm"] = url;
+          if (name.includes("linux-amd64.tar.gz") && !name.includes("cli")) assetMap["linux-x64-tar"] = url;
+          if (name.includes("linux-arm64.tar.gz") && !name.includes("cli")) assetMap["linux-arm64-tar"] = url;
+          if (name.includes("hydra-cli") && name.includes("linux-amd64")) assetMap["linux-cli-x64"] = url;
+          if (name.includes("hydra-cli") && name.includes("linux-arm64")) assetMap["linux-cli-arm64"] = url;
+
+          // macOS
+          if (name.includes("x86_64.dmg")) assetMap["mac-x64-dmg"] = url;
+          if (name.includes("arm64.dmg")) assetMap["mac-arm64-dmg"] = url;
+          if (name.includes("x86_64.pkg")) assetMap["mac-x64-pkg"] = url;
+          if (name.includes("arm64.pkg")) assetMap["mac-arm64-pkg"] = url;
+          if (name.includes("macos-amd64.tar.gz") && !name.includes("cli")) assetMap["mac-x64-tar"] = url;
+          if (name.includes("macos-arm64.tar.gz") && !name.includes("cli")) assetMap["mac-arm64-tar"] = url;
+          if (name.includes("hydra-cli") && name.includes("macos-amd64")) assetMap["mac-cli-x64"] = url;
+          if (name.includes("hydra-cli") && name.includes("macos-arm64")) assetMap["mac-cli-arm64"] = url;
+        });
+
+        document.querySelectorAll("[data-asset]").forEach(pill => {
+          const key = pill.dataset.asset;
+          if (assetMap[key]) pill.href = assetMap[key];
+        });
+
+        const btnWin = document.getElementById("btn-primary-win");
+        if (btnWin && assetMap["win-x64-setup"]) btnWin.href = assetMap["win-x64-setup"];
+
+        const btnDeb = document.getElementById("btn-primary-deb");
+        if (btnDeb && assetMap["linux-x64-deb"]) btnDeb.href = assetMap["linux-x64-deb"];
+
+        const btnRpm = document.getElementById("btn-primary-rpm");
+        if (btnRpm && assetMap["linux-x64-rpm"]) btnRpm.href = assetMap["linux-x64-rpm"];
+
+        const btnMac = document.getElementById("btn-primary-mac");
+        if (btnMac && assetMap["mac-arm64-dmg"]) btnMac.href = assetMap["mac-arm64-dmg"];
+
+      } catch (e) {
+        console.warn("Release asset resolution notice:", e);
+      }
+    })();
+
+    // Hero: OS-aware download label
+    (() => {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+      const isMac = /mac/i.test(platform) || /macintosh|mac os x/i.test(ua);
+      const isWin = !isMac && (/win/i.test(platform) || /windows/i.test(ua));
+      const isLinux = !isMac && !isWin && /linux|x11/i.test(platform + ua) && !/android/i.test(ua);
+
+      const label = document.getElementById("hero-dl-label");
+      const osName = isMac ? "macOS" : isWin ? "Windows" : isLinux ? "Linux" : "";
+      if (label && osName) label.textContent = `Download for ${osName}`;
+    })();
+
+    // Scroll reveal
+    (() => {
+      const targets = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) return;
+      document.documentElement.classList.add("js");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("in-view");
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      targets.forEach((t) => io.observe(t));
+    })();
+
+    // Hero recording: play only while on screen, and caption what is happening.
+    (() => {
+      const video = document.getElementById("demo-video");
+      const callout = document.getElementById("demo-callout");
+      if (!video) return;
+      const CAPTIONS = [
+        [0, "The real app, recorded on a Mac"],
+        [1.5, "Every connection measured, the fastest kept"],
+        [12.3, "141 MB in 18 seconds, saved and sorted"],
+      ];
+      let shown = 0;
+      video.addEventListener("timeupdate", () => {
+        let i = 0;
+        CAPTIONS.forEach(([at], k) => { if (video.currentTime >= at) i = k; });
+        if (i === shown) return;
+        shown = i;
+        callout.parentNode.classList.add("swap");
+        setTimeout(() => { callout.textContent = CAPTIONS[i][1]; callout.parentNode.classList.remove("swap"); }, 220);
+      });
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.controls = true; return; }
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) video.play().catch(() => { video.controls = true; });
+        else video.pause();
+      }, { threshold: 0.25 }).observe(video);
+    })();
+
+
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+
+    const bgField = null;
+
+    // Hero dot field: a quiet grid that brightens under the pointer and as
+    // slow rings travel outward from the download button.
+    (() => {
+      const canvas = document.getElementById("flow");
+      const sinkEl = document.getElementById("hero-dl");
+      if (!canvas || !sinkEl) return;
+      const ctx = canvas.getContext("2d");
+      const STEP = 26, RING_EVERY = 3.4, RING_SPEED = 190, RING_WIDTH = 90;
+      let W = 0, H = 0, dpr = 1, sinkX = 0, sinkY = 0, pointerX = -999, pointerY = -999, raf = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(2, devicePixelRatio || 1);
+        W = rect.width; H = rect.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        const s = sinkEl.getBoundingClientRect();
+        sinkX = s.left + s.width / 2 - rect.left;
+        sinkY = s.top + s.height / 2 - rect.top;
+        if (REDUCED_MOTION) frame(0);
+      }
+      function frame(now) {
+        const t = now / 1000;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const offsetX = (W % STEP) / 2;
+        for (let y = STEP / 2; y < H; y += STEP) {
+          for (let x = offsetX; x < W; x += STEP) {
+            const d = Math.hypot(x - sinkX, y - sinkY);
+            let glow = 0;
+            if (!REDUCED_MOTION) {
+              const phase = ((d - t * RING_SPEED) % (RING_EVERY * RING_SPEED) + RING_EVERY * RING_SPEED) % (RING_EVERY * RING_SPEED);
+              const ring = Math.max(0, 1 - Math.min(phase, RING_EVERY * RING_SPEED - phase) / RING_WIDTH);
+              glow = ring * ring * Math.max(0, 1 - d / 900);
+            }
+            const near = Math.max(0, 1 - Math.hypot(x - pointerX, y - pointerY) / 150);
+            const a = 0.1 + glow * 0.6 + near * near * 0.7;
+            const size = 1.4 + glow * 1.2 + near * 1.4;
+            ctx.fillStyle = glow > 0.08 || near > 0.1 ? `rgba(45,212,212,${a})` : `rgba(255,255,255,${a})`;
+            ctx.fillRect(x - size / 2, y - size / 2, size, size);
+          }
+        }
+        if (!REDUCED_MOTION && raf !== -1) raf = requestAnimationFrame(frame);
+      }
+      const start = () => { if (REDUCED_MOTION) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); };
+      const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+      let visible = false;
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(canvas);
+      document.addEventListener("visibilitychange", () => (document.hidden || !visible ? stop() : start()));
+      addEventListener("resize", resize);
+      addEventListener("pointermove", (e) => { const r = canvas.getBoundingClientRect(); pointerX = e.clientX - r.left; pointerY = e.clientY - r.top; }, { passive: true });
+      document.fonts && document.fonts.ready.then(resize);
+      resize();
+    })();
+
+    // Scroll story: the pinned canvas is a pure function of scroll progress.
+    // Eight ranges partition the file; range 6 stalls at 38% and its remaining
+    // bytes are split between its two neighbours, so every byte is drawn once.
+    const story = (() => {
+      const canvas = document.getElementById("story");
+      const steps = [...document.querySelectorAll("#story-steps li")];
+      if (!canvas) return null;
+      const ctx = canvas.getContext("2d");
+      const K = 8, STALLER = 5, STALL_AT = 0.38;
+      const COLORS = ["#fafafa", "#fafafa", "#fafafa", "#fafafa", "#fafafa", "#63636b", "#fafafa", "#fafafa"], ACCENT = "#2dd4d4";
+      const RATES = [0.62, 1.35, 1.12, 1.5, 1.2, 1.2, 1.42, 1.08];
+      const state = { p: 0 };
+      let W = 0, H = 0, dpr = 1, raf = 0, visible = false;
+
+      const span = (a, b) => smooth((state.p - a) / (b - a));
+      const rgba = (hex, alpha) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${alpha})`;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(2, devicePixelRatio || 1);
+        W = rect.width; H = rect.height;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        draw(0);
+      }
+      function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+
+      function draw(now) {
+        const p = state.p, time = now / 1000;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        if (!W) return;
+
+        const merge = span(0.84, 0.95);
+        const split = span(0.14, 0.3) * (1 - merge);
+        const run = clamp01((p - 0.22) / 0.42);
+        const stalled = span(0.42, 0.5);
+        const steal = clamp01((p - 0.54) / 0.24);
+        const padX = Math.max(22, W * 0.07);
+        const barW = W - padX * 2, barH = Math.max(34, Math.min(62, H * 0.12)), barY = H * 0.7;
+        const gap = split * Math.min(12, W * 0.014);
+        const segW = (barW - gap * (K - 1)) / K;
+        const segX = (i) => padX + i * (segW + gap);
+        const nodeY = H * 0.4;
+        const nodeX = (i) => W / 2 + (segX(i) + segW / 2 - W / 2) * split;
+
+        const fill = [];
+        for (let i = 0; i < K; i++) {
+          const head = i === 0 ? span(0, 0.14) * 0.45 : 0;
+          fill.push(i === STALLER ? Math.min(STALL_AT, run * RATES[i]) : Math.min(1, head + run * RATES[i]));
+        }
+        const rest = 1 - STALL_AT;
+        const total = (fill.reduce((a, b) => a + b, 0) + steal * rest) / K;
+
+        // connections
+        ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        const link = (fromI, toX, color, alpha, moving) => {
+          if (alpha <= 0.01) return;
+          const x0 = nodeX(fromI);
+          ctx.strokeStyle = rgba(color, alpha * (color === ACCENT ? 1 : 0.55));
+          ctx.setLineDash(moving ? [5, 9] : []);
+          ctx.lineDashOffset = REDUCED_MOTION ? 0 : -time * 46;
+          ctx.beginPath(); ctx.moveTo(x0, nodeY);
+          ctx.bezierCurveTo(x0, nodeY + (barY - nodeY) * 0.55, toX, barY - (barY - nodeY) * 0.55, toX, barY - 6);
+          ctx.stroke();
+        };
+        const linkAlpha = (1 - merge) * 0.9;
+        for (let i = 0; i < K; i++) {
+          const show = i === 0 ? 1 : span(0.16, 0.3);
+          if (i === STALLER) link(i, segX(i) + segW * 0.2, COLORS[i], show * linkAlpha * (1 - stalled * 0.82) * (stalled > 0.2 && !REDUCED_MOTION ? 0.6 + 0.4 * Math.sin(time * 14) : 1), stalled < 0.5);
+          else link(i, segX(i) + segW / 2, COLORS[i], show * linkAlpha * (fill[i] >= 1 ? 0.3 : 1), fill[i] < 1);
+        }
+        const stealIn = span(0.5, 0.58) * linkAlpha * (steal >= 1 ? 0.3 : 1);
+        link(STALLER - 1, segX(STALLER) + segW * (STALL_AT + rest * 0.25), ACCENT, stealIn, steal < 1);
+        link(STALLER + 1, segX(STALLER) + segW * (STALL_AT + rest * 0.75), ACCENT, stealIn, steal < 1);
+        ctx.setLineDash([]);
+
+        // sources
+        for (let i = 0; i < K; i++) {
+          const show = (i === 0 ? 1 : span(0.16, 0.3)) * (1 - merge);
+          if (show <= 0.01) continue;
+          const dead = i === STALLER ? stalled : 0;
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = rgba(COLORS[i], show * (1 - dead * 0.7));
+          ctx.beginPath(); ctx.arc(nodeX(i), nodeY, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+          if (split > 0.7 && segW > 44) {
+            ctx.fillStyle = `rgba(161,161,170,${(split - 0.7) / 0.3 * 0.9})`;
+            ctx.font = "11px 'Geist Mono', ui-monospace, monospace"; ctx.textAlign = "center";
+            ctx.fillText(i === STALLER && stalled > 0.5 ? "stalled" : `conn ${i + 1}`, nodeX(i), nodeY - 16);
+          }
+        }
+
+        // ranges
+        for (let i = 0; i < K; i++) {
+          const x = segX(i), radius = 5 + split * 4;
+          roundRect(x, barY, segW + (split < 0.02 && i < K - 1 ? 1 : 0), barH, split < 0.02 ? 0 : radius);
+          ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
+          ctx.save(); ctx.clip();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = COLORS[i];
+          ctx.fillRect(x, barY, segW * fill[i], barH);
+          if (i === STALLER && steal > 0) {
+            const half = segW * rest * 0.5;
+            ctx.fillStyle = ACCENT; ctx.fillRect(x + segW * STALL_AT, barY, half * steal, barH);
+            ctx.fillStyle = ACCENT; ctx.fillRect(x + segW - half * steal, barY, half * steal, barH);
+          }
+          ctx.restore();
+        }
+        if (merge > 0) {
+          const g = ctx.createLinearGradient(padX, 0, padX + barW, 0);
+          g.addColorStop(0, "#fafafa"); g.addColorStop(1, "#2dd4d4");
+          ctx.globalAlpha = merge; ctx.shadowColor = "#2dd4d4"; ctx.shadowBlur = 30 * merge;
+          roundRect(padX, barY, barW, barH, 10); ctx.fillStyle = g; ctx.fill();
+          ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+        }
+
+        // readout
+        ctx.textAlign = "left"; ctx.fillStyle = "#fafafa";
+        const big = Math.max(40, Math.min(92, H * 0.16));
+        ctx.font = `700 ${big}px 'Inter', system-ui, sans-serif`;
+        ctx.fillText(`${Math.round(total * 100)}%`, padX - big * 0.04, 26 + big * 0.78);
+        ctx.font = "12px 'Geist Mono', ui-monospace, monospace"; ctx.fillStyle = "rgba(161,161,170,0.95)";
+        ctx.textAlign = "right";
+        const status = merge > 0.6 ? "sha256 verified · complete" : steal > 0 ? "range reassigned to connections 5 and 7" : stalled > 0.5 ? "connection 6 stalled at 38%" : split > 0.5 ? "8 ranges · 8 connections" : "1 connection";
+        ctx.fillText(status, padX + barW, barY + barH + 28);
+        if (W < 520) { ctx.textAlign = "left"; ctx.fillText("ubuntu-24.04-desktop-amd64.iso · 5.80 GB", padX, 26 + big * 0.78 + 24); }
+        else ctx.fillText("ubuntu-24.04-desktop-amd64.iso · 5.80 GB", padX + barW, 44);
+
+        if (visible && !REDUCED_MOTION) raf = requestAnimationFrame(draw);
+      }
+
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        cancelAnimationFrame(raf);
+        if (visible) raf = requestAnimationFrame(draw);
+      }).observe(canvas);
+      addEventListener("resize", resize);
+      document.fonts && document.fonts.ready.then(resize);
+      resize();
+
+      state.set = (p) => {
+        state.p = p;
+        const active = p < 0.16 ? 0 : p < 0.42 ? 1 : p < 0.84 ? 2 : 3;
+        steps.forEach((li, i) => li.classList.toggle("on", i === active));
+        canvas.parentNode.style.setProperty("--sp", p);
+        if (REDUCED_MOTION || !visible) draw(0);
+      };
+      return state;
+    })();
+
+    // One scroll pass feeds every scroll-linked effect.
+    (() => {
+      const storyEl = document.getElementById("how");
+      const demoStage = document.querySelector(".demo-stage");
+      const demo = document.getElementById("demo");
+      const band = document.querySelector(".band");
+      let queued = false;
+      function update() {
+        queued = false;
+        const vh = innerHeight;
+        if (bgField) bgField.scroll = scrollY / vh;
+        if (story && storyEl) {
+          const r = storyEl.getBoundingClientRect();
+          story.set(clamp01(-r.top / (r.height - vh)));
+        }
+        if (demo && demoStage && !REDUCED_MOTION) demo.style.setProperty("--k", smooth((vh * 0.98 - demoStage.getBoundingClientRect().top) / (vh * 0.62)).toFixed(3));
+        if (band && !REDUCED_MOTION) band.style.setProperty("--sx", ((vh - band.getBoundingClientRect().top) * 0.32).toFixed(1));
+      }
+      const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      addEventListener("scroll", onScroll, { passive: true });
+      addEventListener("resize", onScroll);
+      update();
+    })();
+
+    // Card stagger order and the pointer-following edge light
+    document.querySelectorAll(".bento, .gui-grid, .cli-points").forEach((group) => {
+      [...group.children].forEach((el, i) => el.style.setProperty("--i", i));
+    });
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    // Stat counters
+    (() => {
+      const nums = document.querySelectorAll("[data-count]");
+      if (REDUCED_MOTION || !("IntersectionObserver" in window)) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          const target = parseFloat(e.target.dataset.count);
+          const decimals = (e.target.dataset.count.split(".")[1] || "").length;
+          const t0 = performance.now();
+          const tick = (now) => {
+            const k = 1 - Math.pow(1 - clamp01((now - t0) / 1500), 4);
+            e.target.textContent = (target * k).toFixed(decimals);
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.6 });
+      nums.forEach((n) => io.observe(n));
+    })();
+  </script>
+  <script src="assets/stars.js" defer></script>
+
+</body>
+
+</html>

@@ -9,10 +9,10 @@ ints-dl.exe
 # 便携运行时（会在首次启动时自建）
 .ints-dl/
 
-# 第三方源码树（各自独立仓库，按 README 获取）
-third_party/*
-# 例外：bt-agent 是本项目自己写的 Go 侧，跟源码一起走
-!third_party/bt-agent/
+# 第三方源码树：参与构建的全部入库，只忽略明确不用的
+third_party/GDownload/
+third_party/go-bt/
+.vendor-git/
 
 # 临时/日志
 *.log

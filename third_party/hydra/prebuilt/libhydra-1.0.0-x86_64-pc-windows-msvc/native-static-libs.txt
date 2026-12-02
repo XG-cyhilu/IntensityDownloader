@@ -1,0 +1,5 @@
+# System libraries required to link libhydra.a into a program.
+# Target: x86_64-pc-windows-msvc
+# Reported by rustc at build time, not guessed per platform.
+
+bcrypt.lib advapi32.lib kernel32.lib ntdll.lib userenv.lib ws2_32.lib dbghelp.lib /defaultlib:libcmt[0m

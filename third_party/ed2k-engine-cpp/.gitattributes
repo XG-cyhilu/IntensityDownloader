@@ -1,0 +1,4 @@
+# core.autocrlf=true 的开发机上, 检出时会把仓库里的 LF 换成 CRLF。对 shell 脚本这是致命的:
+# MSYS/Git Bash 与 Linux 的 bash 都会把行尾的 \r 当成命令的一部分, 报 $'\r': command not found。
+# 这里显式钉住 LF, 与脚本在 CI(Linux runner)上的运行方式一致。
+*.sh text eol=lf
